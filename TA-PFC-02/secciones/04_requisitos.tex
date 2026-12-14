@@ -1,7 +1,7 @@
 \section{Requisitos funcionales candidatos}
 \label{sec:requisitos}
 
-Formulamos 22 requisitos funcionales. Cada uno tiene un solo comportamiento verificable, un identificador estable y una fuente identificable. Aplicamos los criterios de ISO/IEC/IEEE 29148:2018 para redactarlos: necesario, sin ambigüedad, verificable y singular \cite{iso29148}. La columna «Criterio de verificación» dice cómo se comprueba el requisito en una prueba, no cómo se implementa; la columna «Fuente» remite a la entrevista o al acuerdo de alcance del que sale.
+Formulamos 25 requisitos funcionales. Cada uno tiene un solo comportamiento verificable, un identificador estable y una fuente identificable. Aplicamos los criterios de ISO/IEC/IEEE 29148:2018 para redactarlos: necesario, sin ambigüedad, verificable y singular \cite{iso29148}. La columna «Criterio de verificación» dice cómo se comprueba el requisito en una prueba, no cómo se implementa; la columna «Fuente» remite a la entrevista o al acuerdo de alcance del que sale.
 
 {\footnotesize
 \begin{longtable}{|p{1.1cm}|p{6.7cm}|p{4.2cm}|p{3.1cm}|}
@@ -13,13 +13,13 @@ Formulamos 22 requisitos funcionales. Cada uno tiene un solo comportamiento veri
 \thdr{ID} & \thdr{Requisito} & \thdr{Criterio de verificación} & \thdr{Fuente}\\
 \hline
 \endhead
-RF-01 & El sistema debe registrar un pedido de sala con identificador único, mesa, hora de apertura e ítems con cantidad y precio, y debe permitir cambiar su estado entre tomado, en preparación, listo, servido y cobrado. & Se crean dos pedidos de la misma mesa: cada uno conserva identificador y estado propios; el cambio de estado se refleja en la consulta del pedido. & \texttt{ENTR-01}, \texttt{ENTR-02}, \texttt{ENTR-04}\\
+RF-01 & El sistema debe registrar un pedido de sala con identificador único, mesa, hora de apertura e ítems con cantidad y precio. & Se crean dos pedidos de la misma mesa: cada uno conserva identificador, ítems y hora de apertura propios. & \texttt{ENTR-01}, \texttt{ENTR-02}, \texttt{ENTR-04}\\
 \hline
 RF-02 & Al guardar un pedido, el sistema debe remitir la comanda a la pantalla de cocina con los ítems y observaciones, sin que el personal la vuelva a transcribir. & Un pedido guardado en sala aparece en cocina con los mismos ítems y observaciones, sin intervención adicional. & \texttt{ENTR-01}: comanda en papel que pasa por una ventanilla\\
 \hline
 RF-03 & Cuando cocina marque un ítem como listo, el sistema debe avisar al mesero que registró el pedido y conservar la hora del aviso. & Cocina marca listo y el aviso aparece solo en la pantalla del mesero correspondiente, con hora. & \texttt{ENTR-01}, \texttt{ENTR-02}: aviso con campanita o de palabra\\
 \hline
-RF-04 & El sistema debe permitir agregar, quitar o modificar ítems de un pedido ya enviado a cocina, exigiendo motivo y registrando usuario y hora del cambio, y debe actualizar la comanda de cocina. & Al modificar un pedido enviado, cocina recibe la versión actualizada y el pedido conserva la versión anterior con motivo, usuario y hora. & \texttt{ENTR-04}: cambios verbales y errores por letra poco clara\\
+RF-04 & El sistema debe permitir agregar, quitar o modificar ítems de un pedido ya enviado a cocina, exigiendo motivo y registrando usuario y hora del cambio. & Al modificar un pedido enviado, el sistema exige motivo y conserva la versión anterior con usuario y hora. & \texttt{ENTR-04}: cambios verbales y errores por letra poco clara\\
 \hline
 RF-05 & El sistema debe registrar un pedido a domicilio con nombre o referencia del cliente, dirección, teléfono, ítems y estado, y debe distinguirlo de un pedido de sala. & Se registra un pedido a domicilio y el sistema lo muestra separado de los de sala, con los datos mínimos completos. & \texttt{ENTR-01}: domicilio por WhatsApp o llamada, anotado en una hoja\\
 \hline
@@ -29,7 +29,7 @@ RF-07 & El sistema debe registrar una reserva con fecha, hora, número de person
 \hline
 RF-08 & El sistema debe permitir registrar una solicitud especial (alergia, celebración, preferencia) asociada a un pedido o reserva y mostrarla en la comanda de cocina. & Una alergia registrada en el pedido aparece en la comanda de cocina y se conserva en el historial del pedido. & \texttt{ENTR-04}: solicitudes avisadas de palabra, a veces sin registro\\
 \hline
-RF-09 & El sistema debe registrar el pago de un pedido con el medio utilizado (efectivo, transferencia o tarjeta), calcular el cambio en efectivo y dejar el desglose por medio de pago. & Un pedido cobrado en efectivo muestra el monto recibido y el cambio; un pedido cobrado por transferencia no se marca cobrado hasta confirmar la acreditación. & \texttt{ENTR-04}: efectivo, transferencia y tarjeta\\
+RF-09 & El sistema debe registrar el pago de un pedido con uno o varios medios (efectivo, transferencia o tarjeta), calcular el cambio en efectivo y dejar el desglose por medio de pago. & Un pedido pagado con dos medios muestra el desglose y la suma de los pagos coincide con el total; en efectivo se muestra el cambio. & \texttt{ENTR-04}: efectivo, transferencia y tarjeta\\
 \hline
 RF-10 & El sistema debe generar un cierre de caja por turno con el total cobrado por cada medio de pago, el número de pedidos y la diferencia entre lo cobrado y lo contado en caja. & El cierre de un turno de prueba cuadra con los pagos registrados y muestra una diferencia distinta de cero cuando se ingresa un faltante. & \texttt{ENTR-04}: cierre de aproximadamente una hora o más\\
 \hline
@@ -51,11 +51,17 @@ RF-18 & El sistema debe sugerir productos complementarios al registrar un pedido
 \hline
 RF-19 & El sistema debe autenticar a cada usuario y asignarle permisos según su rol (mesero, cocina, caja, inventario, administrador), de modo que un rol no ejecute acciones de otro. & Un usuario de cocina intenta cobrar y el sistema lo impide; cada acción queda asociada al usuario que la ejecutó. & Alcance de la entrega 1 y restricción de supervisión humana\\
 \hline
-RF-20 & El sistema debe registrar en una bitácora consultable los cambios de pedido, cobros y cierres, ajustes de inventario y aceptación o rechazo de sugerencias de IA, con usuario, fecha y hora. & Cada una de esas acciones genera un asiento con usuario y hora; un usuario sin permiso no puede borrar asientos. & \texttt{ENTR-04} y restricción de supervisión de la entrega 1\\
+RF-20 & El sistema debe registrar en una bitácora consultable cada cambio de pedido y cada cobro o cierre, con usuario, fecha y hora. & Un cambio de pedido y un cierre generan un asiento cada uno con usuario y hora; un usuario sin permiso no puede borrar asientos. & \texttt{ENTR-04}: cobros, cierres y cambios sin registro; restricción de supervisión de la entrega 1\\
 \hline
 RF-21 & El sistema debe generar un respaldo de la información operativa con frecuencia configurable y permitir restaurarlo, informando la fecha del último respaldo exitoso. & Tras un respaldo y una alteración de prueba, la restauración devuelve el valor respaldado y la fecha informada coincide. & Alcance de la entrega 1: respaldo de la información operativa\\
 \hline
 RF-22 & El sistema debe permitir registrar pedidos y cobros cuando se pierda la conexión, guardarlos en el equipo y sincronizarlos cuando la conexión se recupere, sin duplicar registros. & Se registra un pedido sin conexión, se recupera la conexión y el pedido llega una sola vez, con el mismo identificador. & Riesgo R5 y restricción tecnológica de la entrega 1: conectividad del local\\
+\hline
+RF-23 & El sistema debe permitir actualizar el estado de un pedido de sala entre tomado, en preparación, listo, servido y cobrado, conservando la hora y el usuario de cada cambio. & Un pedido recorre los cinco estados y cada cambio queda con hora y usuario; el estado anterior no se borra. & \texttt{ENTR-01}, \texttt{ENTR-02} y \texttt{ENTR-04}: seguimiento del pedido\\
+\hline
+RF-24 & El sistema debe actualizar la comanda de cocina cuando se modifica un pedido ya enviado, conservando la versión anterior. & Tras modificar un pedido enviado, cocina ve la versión nueva y el historial conserva la anterior con motivo, usuario y hora. & \texttt{ENTR-01}: comanda en papel; \texttt{ENTR-04}: cambios sin registro\\
+\hline
+RF-25 & El sistema debe registrar en la bitácora cada ajuste de inventario y cada aceptación o rechazo de sugerencia de IA, con usuario, fecha y hora. & Un ajuste de inventario y una decisión sobre una sugerencia generan un asiento cada uno; un usuario sin permiso no puede borrarlos. & \texttt{ENTR-01}: inventario; \texttt{ENTR-04}: cambios sin registro; alcance de la entrega 1: supervisión humana\\
 \hline
 \caption{Requisitos funcionales candidatos, criterio de verificación y fuente.}
 \label{tab:requisitos}
@@ -65,5 +71,6 @@ RF-22 & El sistema debe permitir registrar pedidos y cobros cuando se pierda la 
 \subsection{Observaciones sobre la formulación}
 Los requisitos que salen de una entrevista usan el verbo «debe» y describen comportamiento observable, no pantallas ni tecnología. Los que provienen del alcance de la entrega~1 quedan marcados como pendientes de validación porque ningún participante los pidió con esas palabras: son decisiones de proyecto que todavía no confirmó \texttt{AD-01}. Esa distinción importa para la nota de completitud de la sección~\ref{sec:analisis}: un requisito bien redactado no es lo mismo que un requisito acordado.
 
-También evitamos metas numéricas que la organización no ha aceptado. Los objetivos de negocio de la entrega~1 (reducción del 30\,\% del tiempo de registro, tasa de error de 2\,\%) siguen siendo propuestas y no se usan como criterio de aceptación de estos requisitos. Lo que sí es verificable es el comportamiento: que el pedido llegue completo a cocina, que el cierre cuadre, que la alerta se dispare en el mínimo.
+Los requisitos RF-23, RF-24 y RF-25 separan funciones que antes venían mezcladas en RF-01, RF-04 y RF-20: registrar el pedido no es lo mismo que cambiar su estado, modificar ítems no es lo mismo que actualizar la comanda, y auditar cobros no es lo mismo que auditar inventario y decisiones de IA. Cada uno tiene su propia prueba.
 
+También evitamos metas numéricas que la organización no ha aceptado. Los objetivos de negocio de la entrega~1 (reducción del 30\,\% del tiempo de registro, tasa de error de 2\,\%) siguen siendo propuestas y no se usan como criterio de aceptación de estos requisitos. Lo que sí es verificable es el comportamiento: que el pedido llegue completo a cocina, que el cierre cuadre, que la alerta se dispare en el mínimo.

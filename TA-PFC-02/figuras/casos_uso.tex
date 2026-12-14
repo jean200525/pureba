@@ -24,57 +24,64 @@
     inc/.style={draw=black!55,line width=0.35pt,dashed,-Stealth}
 ]
 % Limite del sistema
-\draw[draw=black!70,line width=0.7pt] (3.3,-0.6) rectangle (12.9,11.6);
-\node[font=\scriptsize\bfseries] at (8.1,11.85) {SGR-IA};
+\draw[draw=black!70,line width=0.7pt] (3.3,-0.55) rectangle (12.9,11.75);
+\node[font=\scriptsize\bfseries] at (8.1,12.0) {SGR-IA};
 
 % Actores izquierda
-\actorL{MES-01\\Mesero}{1.55}{10.1}
-\actorL{COC-01\\Cocina}{1.55}{7.7}
-\actorL{DEL-01\\Repartidor}{1.55}{2.8}
+\actorL{MES-01\\Mesero}{1.55}{10.6}
+\actorL{COC-01\\Cocina}{1.55}{7.6}
+\actorL{DEL-01\\Repartidor}{1.55}{3.2}
 
 % Actores derecha
-\actorR{AD-01\\Administrador}{14.45}{10.5}
-\actorR{INV-01\\Inventario}{14.45}{7.3}
-\actorR{CAJ-01\\Cajero}{14.45}{3.9}
-\actorR{M\'odulo IA\\(secundario)}{14.45}{1.1}
+\actorR{AD-01\\Administrador}{14.45}{10.6}
+\actorR{INV-01\\Inventario}{14.45}{7.0}
+\actorR{CAJ-01\\Cajero}{14.45}{3.8}
 
 % Casos de uso columna izquierda
-\node[uc] (uc01) at (5.65,10.8) {CU-01 Registrar pedido de sala};
-\node[uc] (uc02) at (5.65,9.4) {CU-02 Enviar comanda a cocina};
-\node[uc] (uc03) at (5.65,7.9) {CU-03 Actualizar estado y avisar};
-\node[uc] (uc05) at (5.65,6.4) {CU-05 Registrar pedido a domicilio};
-\node[uc] (uc09) at (5.65,4.7) {CU-09 Gestionar reserva y solicitud};
-\node[uc] (uc15) at (5.65,3.0) {CU-15 Consultar estado de entrega};
+\node[uc] (uc01) at (5.65,11.0) {CU-01 Registrar pedido de sala};
+\node[uc] (uc02) at (5.65,9.5) {CU-02 Enviar comanda a cocina};
+\node[uc] (uc04) at (5.65,8.0) {CU-04 Modificar pedido enviado};
+\node[uc] (uc03) at (5.65,6.5) {CU-03 Actualizar estado y avisar};
+\node[uc] (uc05) at (5.65,5.0) {CU-05 Registrar pedido a domicilio};
+\node[uc] (uc06) at (5.65,3.5) {CU-06 Sugerir complementarios};
+\node[uc] (uc09) at (5.65,2.0) {CU-09 Gestionar reserva y solicitud};
+\node[uc] (uc15) at (5.65,0.5) {CU-15 Consultar estado de entrega};
 
 % Casos de uso columna derecha
-\node[uc] (uc10) at (10.55,10.8) {CU-10 Consultar reportes de ventas};
-\node[uc] (uc11) at (10.55,9.34) {CU-11 Registrar movimiento de inventario};
-\node[uc] (uc12) at (10.55,7.88) {CU-12 Emitir alerta de reposici\'on};
-\node[uc] (uc13) at (10.55,6.42) {CU-13 Registrar compra y proveedor};
-\node[uc] (uc14) at (10.55,4.96) {CU-14 Sugerir reposici\'on (IA)};
+\node[uc] (uc10) at (10.55,11.0) {CU-10 Consultar reportes de ventas};
+\node[uc] (uc11) at (10.55,9.5) {CU-11 Registrar movimiento de inventario};
+\node[uc] (uc12) at (10.55,8.0) {CU-12 Emitir alerta de reposici\'on};
+\node[uc] (uc13) at (10.55,6.5) {CU-13 Registrar compra y proveedor};
+\node[uc] (uc14) at (10.55,5.0) {CU-14 Sugerir reposici\'on};
 \node[uc] (uc07) at (10.55,3.5) {CU-07 Cobrar pedido};
-\node[uc] (uc08) at (10.55,2.04) {CU-08 Cerrar caja};
-\node[uc] (uc06) at (10.55,0.58) {CU-06 Sugerir complementarios (IA)};
+\node[uc] (uc08) at (10.55,2.0) {CU-08 Cerrar caja};
 
 % Asociaciones actores - casos de uso
-\draw[link] (1.76,10.1) -- (uc01.west);
-\draw[link] (1.76,10.1) -- (uc03.west);
-\draw[link] (1.76,10.1) -- (uc05.west);
-\draw[link] (1.76,10.1) -- (uc09.west);
-\draw[link] (1.76,7.7) -- (uc03.west);
-\draw[link] (1.76,2.8) -- (uc15.west);
+\draw[link] (1.76,10.6) -- (uc01.west);
+\draw[link] (1.76,10.6) -- (uc04.west);
+\draw[link] (1.76,10.6) -- (uc03.west);
+\draw[link] (1.76,10.6) -- (uc05.west);
+\draw[link] (1.76,10.6) -- (uc06.west);
+\draw[link] (1.76,10.6) -- (uc09.west);
 
-\draw[link] (14.24,10.5) -- (uc10.east);
-\draw[link] (14.24,10.5) -- (uc13.east);
-\draw[link] (14.24,10.5) -- (uc08.east);
-\draw[link] (14.24,7.3) -- (uc11.east);
-\draw[link] (14.24,7.3) -- (uc12.east);
-\draw[link] (14.24,7.3) -- (uc13.east);
-\draw[link] (14.24,7.3) -- (uc14.east);
-\draw[link] (14.24,3.9) -- (uc07.east);
-\draw[link] (14.24,3.9) -- (uc08.east);
-\draw[link] (14.24,1.1) -- (uc06.east);
-\draw[link] (14.24,1.1) -- (uc14.east);
+\draw[link] (1.76,7.6) -- (uc02.west);
+\draw[link] (1.76,7.6) -- (uc03.west);
+\draw[link] (1.76,7.6) -- (uc04.west);
+
+\draw[link] (1.76,3.2) -- (uc05.west);
+\draw[link] (1.76,3.2) -- (uc15.west);
+
+\draw[link] (14.24,10.6) -- (uc10.east);
+\draw[link] (14.24,10.6) -- (uc13.east);
+\draw[link] (14.24,10.6) -- (uc08.east);
+
+\draw[link] (14.24,7.0) -- (uc11.east);
+\draw[link] (14.24,7.0) -- (uc12.east);
+\draw[link] (14.24,7.0) -- (uc13.east);
+\draw[link] (14.24,7.0) -- (uc14.east);
+
+\draw[link] (14.24,3.8) -- (uc07.east);
+\draw[link] (14.24,3.8) -- (uc08.east);
 
 % Relaciones include
 \draw[inc] (uc01.south) -- node[right,font=\scriptsize] {\guillemotleft include\guillemotright} (uc02.north);

@@ -2,7 +2,7 @@
 \label{sec:casos_uso}
 
 \subsection{Diagrama general}
-La figura~\ref{fig:casos_uso} presenta el límite del sistema, los actores y los casos de uso. El rectángulo encierra lo que el SGR-IA resuelve; lo que queda afuera (facturación electrónica, WhatsApp como canal externo, reparto en moto) no se modela como caso de uso. El módulo de IA aparece como actor secundario porque propone, pero no decide: su participación termina cuando la persona acepta o rechaza.
+La figura~\ref{fig:casos_uso} presenta el límite del sistema, los actores y los casos de uso. El rectángulo encierra lo que el SGR-IA resuelve; lo que queda afuera (facturación electrónica, WhatsApp como canal externo, reparto en moto) no se modela como caso de uso. El módulo de IA no se dibuja como actor: es una función del sistema que propone y explica, y la persona decide. Por eso las sugerencias aparecen dentro de CU-06 y CU-14, no como un actor aparte.
 
 \begin{figure}[htbp]
 \centering
@@ -20,9 +20,9 @@ La tabla~\ref{tab:actores} relaciona cada actor con los casos de uso en los que 
 \hline
 \thdr{Actor} & \thdr{Rol} & \thdr{Casos de uso}\\
 \hline
-MES-01 & Mesero o personal de atención & CU-01, CU-03, CU-05, CU-09\\
+MES-01 & Mesero o personal de atención & CU-01, CU-03, CU-04, CU-05, CU-06, CU-09\\
 \hline
-COC-01 & Cocina & CU-03\\
+COC-01 & Cocina & CU-02, CU-03, CU-04\\
 \hline
 CAJ-01 & Cajero & CU-07, CU-08\\
 \hline
@@ -30,9 +30,7 @@ AD-01 & Administrador o propietario & CU-08, CU-10, CU-13\\
 \hline
 INV-01 & Encargado de inventario & CU-11, CU-12, CU-13, CU-14\\
 \hline
-DEL-01 & Repartidor & CU-15\\
-\hline
-Módulo IA & Actor secundario del sistema & CU-06, CU-14\\
+DEL-01 & Repartidor & CU-05, CU-15\\
 \hline
 \end{tabularx}
 \caption{Actores y casos de uso en los que participan.}
@@ -48,7 +46,7 @@ Módulo IA & Actor secundario del sistema & CU-06, CU-14\\
 \hline
 \multicolumn{2}{|l|}{\cellcolor{uteqgreen}\textcolor{white}{\textbf{CU-01 --- Registrar y seguir un pedido de sala}}}\\
 \hline
-Actores & MES-01 (principal); COC-01 (apoyo en la preparación).\\
+Actores & MES-01 (principal); COC-01 participa en CU-03, que se ejecuta durante el flujo.\\
 \hline
 Objetivo & Registrar el pedido, llevarlo completo a cocina y seguir su estado hasta la entrega.\\
 \hline
@@ -81,13 +79,63 @@ Excepciones &
     \item[E2] Se intenta modificar un pedido cobrado: el sistema lo rechaza y deja el pedido en solo lectura; la corrección exige autorización del administrador y queda registrada.
 \end{description}\\
 \hline
-Requisitos & RF-01, RF-02, RF-03, RF-04, RF-19, RF-22.\\
+Requisitos & RF-01, RF-02, RF-03, RF-04, RF-19, RF-22, RF-23.\\
 \hline
 Evidencia & \texttt{ENTR-01} (comanda en papel que pasa por una ventanilla y avisos de palabra), \texttt{ENTR-02} (aviso de plato listo), \texttt{ENTR-04} (cambios que no se registran).\\
 \hline
 \end{tabularx}
 \caption{Especificación del caso de uso CU-01.}
 \label{tab:cu01}
+\end{table}
+
+\subsection{CU-04: Modificar un pedido enviado}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|p{2.4cm}|X|}
+\hline
+\multicolumn{2}{|l|}{\cellcolor{uteqgreen}\textcolor{white}{\textbf{CU-04 --- Modificar un pedido enviado}}}\\
+\hline
+Actores & MES-01 (principal); COC-01 (recibe la comanda actualizada).\\
+\hline
+Objetivo & Corregir un pedido ya enviado a cocina sin perder la versión anterior ni desincronizar la comanda.\\
+\hline
+Precondiciones & Usuario autenticado con rol de mesero; pedido registrado y enviado a cocina; pedido no cobrado.\\
+\hline
+Postcondiciones & Pedido con ítems actualizados; motivo, usuario y hora del cambio; versión anterior conservada; comanda de cocina actualizada; asiento en la bitácora.\\
+\hline
+Flujo principal &
+\begin{enumerate}[leftmargin=14pt,itemsep=0pt,topsep=1pt]
+    \item El mesero consulta el pedido por mesa o identificador.
+    \item El sistema muestra los ítems, el estado y la última versión enviada a cocina.
+    \item El mesero agrega, quita o cambia la cantidad de un ítem (RF-04).
+    \item El sistema exige un motivo del cambio.
+    \item El mesero confirma; el sistema conserva la versión anterior con usuario y hora.
+    \item El sistema actualiza la comanda de cocina (RF-24) y avisa si el ítem ya estaba en preparación.
+    \item El sistema registra el cambio en la bitácora (RF-20).
+\end{enumerate}\\
+\hline
+Flujos alternativos &
+\begin{description}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
+    \item[A1] Cocina ya marcó el ítem como listo: el sistema pide confirmación a cocina antes de retirarlo; si cocina no confirma, el ítem queda como está y el mesero registra la observación.
+    \item[A2] El cliente agrega un ítem nuevo: se agrega, se recalcula el total y la comanda se amplía sin retirar lo anterior.
+    \item[A3] Se pierde la conexión: el cambio se guarda en el equipo y se sincroniza al volver la red, conservando el identificador y sin duplicarlo (RF-22).
+\end{description}\\
+\hline
+Excepciones &
+\begin{description}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
+    \item[E1] El pedido ya fue cobrado: el sistema lo deja en solo lectura; la corrección exige autorización del administrador y queda registrada.
+    \item[E2] Falta el motivo del cambio: el sistema no guarda la modificación y muestra el campo pendiente.
+\end{description}\\
+\hline
+Requisitos & RF-04, RF-19, RF-20, RF-22, RF-24.\\
+\hline
+Evidencia & \texttt{ENTR-04} (cambios de pedido que no se registran), \texttt{ENTR-01} (comanda en papel que pasa por una ventanilla).\\
+\hline
+\end{tabularx}
+\caption{Especificación del caso de uso CU-04.}
+\label{tab:cu04}
 \end{table}
 
 \subsection{CU-05: Registrar y despachar un pedido a domicilio}
@@ -105,7 +153,7 @@ Objetivo & Registrar el pedido que llega por llamada o WhatsApp, prepararlo y en
 \hline
 Precondiciones & Personal autenticado; pedido solicitado por llamada o WhatsApp; dirección y teléfono disponibles; al menos un repartidor disponible.\\
 \hline
-Postcondiciones & Pedido a domicilio con datos de entrega, ítems, repartidor asignado e historial de estados; cobro registrado al entregar o al confirmar la transferencia.\\
+Postcondiciones & Pedido a domicilio con datos de entrega, ítems, repartidor asignado e historial de estados; cobro registrado antes del cierre del pedido; asiento en la bitácora.\\
 \hline
 Flujo principal &
 \begin{enumerate}[leftmargin=14pt,itemsep=0pt,topsep=1pt]
@@ -114,8 +162,9 @@ Flujo principal &
     \item Confirma el pedido; el sistema lo marca como \emph{tomado} y envía la comanda a cocina (RF-02).
     \item Cocina prepara y marca el pedido como listo.
     \item El mesero asigna un repartidor disponible; el sistema cambia el estado a \emph{en reparto} (RF-06).
-    \item El repartidor consulta el pedido y sus datos, entrega y marca \emph{entregado}.
-    \item El sistema registra el cobro, en efectivo o por transferencia confirmada (CU-07).
+    \item El repartidor consulta el pedido y sus datos, entrega y confirma la entrega.
+    \item El cobro se registra en caja, en efectivo, por transferencia confirmada o con pago mixto (CU-07).
+    \item Solo con el cobro registrado, el sistema marca el pedido como \emph{entregado} y lo cierra; deja el asiento en la bitácora (RF-20).
 \end{enumerate}\\
 \hline
 Flujos alternativos &
@@ -128,10 +177,10 @@ Flujos alternativos &
 Excepciones &
 \begin{description}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
     \item[E1] Se intenta asignar un pedido a un repartidor sin turno activo: el sistema lo impide y muestra los disponibles.
-    \item[E2] Se intenta marcar entregado un pedido sin cobro ni confirmación: el sistema lo advierte antes de cerrar.
+    \item[E2] Se intenta cerrar un pedido sin cobro registrado: el sistema no lo marca como entregado y muestra el cobro pendiente.
 \end{description}\\
 \hline
-Requisitos & RF-05, RF-06, RF-02, RF-09, RF-19, RF-22.\\
+Requisitos & RF-05, RF-06, RF-02, RF-09, RF-19, RF-20, RF-22, RF-23.\\
 \hline
 Evidencia & \texttt{ENTR-01} (domicilio por WhatsApp o llamada, anotado en una hoja y repartido en moto; estados que solo se conocen al preguntar).\\
 \hline
@@ -161,16 +210,18 @@ Flujo principal &
 \begin{enumerate}[leftmargin=14pt,itemsep=0pt,topsep=1pt]
     \item El cajero consulta el pedido por mesa o identificador.
     \item El sistema muestra el total y los ítems.
-    \item El cajero elige el medio de pago: efectivo, transferencia o tarjeta (RF-09).
-    \item Si es efectivo, ingresa el monto recibido y el sistema calcula el cambio.
+    \item El cajero elige uno o varios medios de pago: efectivo, transferencia o tarjeta (RF-09).
+    \item Por cada medio ingresa el monto; si hay efectivo, registra lo recibido y el sistema calcula el cambio.
+    \item El sistema verifica que la suma de los medios cubra el total y muestra el desglose.
     \item El cajero confirma el pago.
-    \item El sistema registra la venta, marca el pedido como cobrado y actualiza los totales del turno.
+    \item El sistema registra la venta con desglose, marca el pedido como cobrado, actualiza los totales del turno y asienta el cobro en la bitácora (RF-20).
 \end{enumerate}\\
 \hline
 Flujos alternativos &
 \begin{description}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
-    \item[A1] El cliente entrega un monto mayor al total: el sistema calcula el cambio y lo muestra antes de confirmar.
-    \item[A2] Transferencia no confirmada: el pago queda \emph{pendiente}; el pedido no se marca cobrado hasta que el cajero confirme la acreditación.
+    \item[A1] El cliente entrega un monto mayor al total en la parte en efectivo: el sistema calcula el cambio y lo muestra antes de confirmar.
+    \item[A2] Transferencia no confirmada: la parte correspondiente queda \emph{pendiente}; el pedido no se marca cobrado hasta que el cajero confirme la acreditación.
+    \item[A3] El cliente paga una parte en efectivo y otra por transferencia: el desglose muestra ambos montos y el cambio se calcula solo sobre el efectivo.
 \end{description}\\
 \hline
 Excepciones &
@@ -236,20 +287,20 @@ Evidencia & \texttt{ENTR-04} (cierre de caja de aproximadamente una hora o más;
 \label{tab:cu08}
 \end{table}
 
-\subsection{CU-14: Reponer inventario con sugerencia del módulo de IA}
+\subsection{CU-14: Reponer inventario con sugerencia automatizada}
 
 \begin{table}[htbp]
 \centering
 \footnotesize
 \begin{tabularx}{\linewidth}{|p{2.4cm}|X|}
 \hline
-\multicolumn{2}{|l|}{\cellcolor{uteqgreen}\textcolor{white}{\textbf{CU-14 --- Reponer inventario con sugerencia del módulo de IA}}}\\
+\multicolumn{2}{|l|}{\cellcolor{uteqgreen}\textcolor{white}{\textbf{CU-14 --- Reponer inventario con sugerencia automatizada}}}\\
 \hline
-Actores & INV-01 (principal); Módulo IA (secundario).\\
+Actores & INV-01 (principal).\\
 \hline
 Objetivo & Decidir la reposición de un insumo con una sugerencia explicada y con la decisión final en manos del encargado.\\
 \hline
-Precondiciones & Insumos con mínimo definido; movimientos de inventario registrados; recetas cargadas; usuario con rol de inventario.\\
+Precondiciones & Insumos con mínimo definido; movimientos de inventario registrados; recetario cargado al menos para los platos que usan el insumo; usuario con rol de inventario.\\
 \hline
 Postcondiciones & Compra y entrada registradas; alerta actualizada; decisión de aceptar, ajustar o rechazar la sugerencia guardada en la bitácora.\\
 \hline
@@ -257,28 +308,28 @@ Flujo principal &
 \begin{enumerate}[leftmargin=14pt,itemsep=0pt,topsep=1pt]
     \item El sistema detecta que un insumo llegó al mínimo y emite la alerta (RF-13).
     \item El encargado abre la alerta y ve existencia, consumo del periodo y mínimo configurado.
-    \item El módulo de IA propone una cantidad y muestra los datos en que se basa (RF-17).
+    \item El sistema calcula una propuesta de reposición y muestra la existencia, el consumo y el mínimo en que se basa (RF-17).
     \item El encargado revisa la propuesta y la acepta, la ajusta o la rechaza.
     \item Si la acepta, el sistema prepara la solicitud de compra con el proveedor y el último precio registrado (RF-15).
     \item Al recibir el pedido, el encargado registra la entrada y el sistema actualiza la existencia (RF-12).
     \item El encargado concilia contra el conteo físico y el sistema guarda la diferencia (RF-14).
-    \item El sistema registra en la bitácora quién decidió, qué sugerencia recibió y qué hizo (RF-20).
+    \item El sistema registra en la bitácora quién decidió, qué sugerencia recibió y qué hizo (RF-20, RF-25).
 \end{enumerate}\\
 \hline
 Flujos alternativos &
 \begin{description}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
     \item[A1] El encargado rechaza la sugerencia: escribe el motivo y el sistema no genera compra; la sugerencia no se repite hasta el siguiente ciclo.
     \item[A2] El proveedor cambia el precio: el encargado registra el nuevo precio; la comparación y las siguientes sugerencias usan ese dato.
-    \item[A3] El módulo de IA no está disponible: el sistema muestra el cálculo base (consumo contra existencia) sin propuesta y el encargado decide.
+    \item[A3] El cálculo de la sugerencia no está disponible: el sistema muestra el consumo y la existencia sin propuesta y el encargado decide.
 \end{description}\\
 \hline
 Excepciones &
 \begin{description}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
-    \item[E1] No hay recetas cargadas para el insumo: el sistema avisa que la sugerencia se basa solo en el consumo y no en el consumo teórico.
+    \item[E1] El insumo no tiene receta asociada: el sistema avisa que la sugerencia se basa solo en el consumo registrado y no en el consumo teórico.
     \item[E2] Se intenta registrar una entrada sin compra asociada: el sistema pide el motivo y lo guarda como ajuste.
 \end{description}\\
 \hline
-Requisitos & RF-12, RF-13, RF-14, RF-15, RF-16, RF-17, RF-20.\\
+Requisitos & RF-12, RF-13, RF-14, RF-15, RF-16, RF-17, RF-20, RF-25.\\
 \hline
 Evidencia & \texttt{ENTR-01} y \texttt{ENTR-02} (control de inventario y reposición), más el alcance del módulo de IA de la entrega~1.\\
 \hline
@@ -288,4 +339,4 @@ Evidencia & \texttt{ENTR-01} y \texttt{ENTR-02} (control de inventario y reposic
 \end{table}
 
 \subsection{Cobertura de los casos de uso}
-Los cinco casos detallados cubren el núcleo Must del MoSCoW ---pedido y comanda (CU-01), cobro (CU-07) y cierre (CU-08)--- y dos flujos que hoy generan más preguntas en el local: el domicilio (CU-05) y la reposición con decisión humana (CU-14). En CU-15, DEL-01 es el actor principal; MES-01 y CAJ-01 lo consultan como actores secundarios, y por eso no se dibujan sus asociaciones para no cruzar el diagrama. Los casos restantes (CU-06, CU-09, CU-10, CU-11, CU-12, CU-13, CU-15) quedan especificados a nivel de nombre y requisitos; se detallarán cuando se validen con los roles que faltan.
+Los seis casos detallados cubren el núcleo Must del MoSCoW ---pedido y comanda (CU-01), modificación del pedido enviado (CU-04), cobro (CU-07) y cierre (CU-08)--- y dos flujos que hoy generan más preguntas en el local: el domicilio (CU-05) y la reposición con decisión humana (CU-14). En CU-15, DEL-01 es el actor principal; MES-01 y CAJ-01 lo consultan como actores secundarios. La figura~\ref{fig:casos_uso} usa las mismas asociaciones de la tabla~\ref{tab:actores}: cocina aparece en CU-02 y el repartidor en CU-05. Los casos restantes (CU-06, CU-09, CU-10, CU-11, CU-12, CU-13, CU-15) quedan especificados a nivel de nombre y requisitos; se detallarán cuando se validen con los roles que faltan.

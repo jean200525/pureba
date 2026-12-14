@@ -4,58 +4,63 @@
     arr/.style={-Stealth,draw=black!65,line width=0.4pt}
 ]
 % ---------------- Ventas y pedidos ----------------
-\node[req] (r01) at (0,0) {RF-01};
-\node[req] (r02) at (0,-1.0) {RF-02};
-\node[req] (r03) at (0,-2.0) {RF-03};
-\node[req] (r04) at (1.45,-1.0) {RF-04};
-\node[req] (r05) at (2.9,0) {RF-05};
-\node[req] (r06) at (2.9,-1.0) {RF-06};
-\node[req] (r09) at (1.45,-2.0) {RF-09};
-\node[req] (r10) at (1.45,-3.0) {RF-10};
-\node[req] (r11) at (2.9,-3.0) {RF-11};
-\node[req] (r22) at (2.9,-4.0) {RF-22};
+\node[req] (r01) at (0.7,1.8) {RF-01};
+\node[req] (r02) at (0.7,0.6) {RF-02};
+\node[req] (r03) at (0.7,-0.6) {RF-03};
+\node[req] (r22) at (0.7,-1.8) {RF-22};
+\node[req] (r23) at (0.7,3.0) {RF-23};
+\node[req] (r05) at (2.3,1.8) {RF-05};
+\node[req] (r06) at (2.3,3.0) {RF-06};
+\node[req] (r04) at (2.3,0.6) {RF-04};
+\node[req] (r24) at (4.0,0.6) {RF-24};
+\node[req] (r09) at (4.0,1.8) {RF-09};
+\node[req] (r10) at (5.6,1.8) {RF-10};
+\node[req] (r11) at (5.6,0.6) {RF-11};
 
+\draw[arr] (r01) -- (r23);
 \draw[arr] (r01) -- (r02);
 \draw[arr] (r02) -- (r03);
+\draw[arr] (r01) -- (r05);
+\draw[arr] (r05) -- (r06);
 \draw[arr] (r02) -- (r04);
-\draw[arr] (r01) -- (r09);
+\draw[arr] (r04) -- (r24);
+\draw[arr] (r01.south) .. controls (1.3,0.9) and (3.4,0.9) .. (r09.south);
 \draw[arr] (r09) -- (r10);
 \draw[arr] (r09) -- (r11);
-\draw[arr] (r05) -- (r06);
-\draw[arr] (r01) -- (r05);
-\draw[arr] (r01) -- (r22);
+\draw[arr] (r01.west) -- (-0.2,1.8) -- (-0.2,-1.8) -- (r22.west);
 
-\node[font=\scriptsize\bfseries] at (1.45,-4.6) {Ventas y pedidos};
+\node[font=\scriptsize\bfseries] at (2.7,-4.0) {Ventas y pedidos};
 
-% ---------------- Inventario ----------------
-\node[req] (r12) at (6.1,0) {RF-12};
-\node[req] (r13) at (5.4,-1.0) {RF-13};
-\node[req] (r14) at (6.8,-1.0) {RF-14};
-\node[req] (r15) at (8.2,-1.0) {RF-15};
-\node[req] (r16) at (6.8,-2.0) {RF-16};
-\node[req] (r17) at (6.8,-3.0) {RF-17};
-\node[req] (r18) at (8.2,-3.0) {RF-18};
+% ---------------- Inventario e IA ----------------
+\node[req] (r12) at (8.9,1.8) {RF-12};
+\node[req] (r13) at (7.4,0.6) {RF-13};
+\node[req] (r14) at (8.9,0.6) {RF-14};
+\node[req] (r15) at (10.4,0.6) {RF-15};
+\node[req] (r16) at (10.4,-0.6) {RF-16};
+\node[req] (r17) at (8.9,-1.8) {RF-17};
+\node[req] (r18) at (10.4,-1.8) {RF-18};
 
 \draw[arr] (r12) -- (r13);
 \draw[arr] (r12) -- (r14);
-\draw[arr] (r14) -- (r17);
-\draw[arr] (r15) -- (r17);
+\draw[arr] (r14.west) -- (8.15,0.6) -- (8.15,-1.8) -- (r17.west);
+\draw[arr] (r15.west) -- (9.65,0.6) -- (9.65,-1.8) -- (r17.east);
 \draw[arr] (r16) -- (r17);
 \draw[arr] (r16) -- (r18);
+\draw[arr] (r01.west) -- (-1.0,1.8) -- (-1.0,-2.8) -- (10.4,-2.8) -- (r18.south);
 
-\node[font=\scriptsize\bfseries] at (6.8,-3.9) {Inventario e IA};
+\node[font=\scriptsize\bfseries] at (8.9,-4.0) {Inventario e IA};
 
-% ---------------- Plataforma ----------------
-\node[req] (r19) at (11.3,0) {RF-19};
-\node[req] (r20) at (11.3,-1.0) {RF-20};
-\node[req] (r21) at (11.3,-2.0) {RF-21};
+% ---------------- Plataforma y control ----------------
+\node[req] (r20) at (13.3,1.8) {RF-20};
+\node[req] (r19) at (13.3,0.6) {RF-19};
+\node[req] (r25) at (13.3,-0.6) {RF-25};
 
 \draw[arr] (r19) -- (r20);
-\draw[arr] (r20) -- (r21);
+\draw[arr] (r19) -- (r25);
+\draw[arr] (r12.east) -- (11.4,1.8) -- (11.4,-0.6) -- (r25.west);
+\draw[arr] (r17.south) -- (8.9,-2.6) -- (13.3,-2.6) -- (r25.south);
+\draw[arr] (r04.south) -- (2.3,-3.5) -- (13.95,-3.5) -- (13.95,1.8) -- (r20.east);
+\draw[arr] (r09.north) -- (4.0,4.3) -- (14.15,4.3) -- (14.15,1.8) -- (r20.east);
 
-\node[font=\scriptsize\bfseries] at (11.3,-2.9) {Plataforma y control};
-
-% ---------------- Enlaces entre areas ----------------
-\draw[arr,dashed] (r01) to[bend left=12] (r12);
-\draw[arr,dashed] (r16) to[bend left=10] (r18);
+\node[font=\scriptsize\bfseries] at (12.3,2.6) {Plataforma y control};
 \end{tikzpicture}

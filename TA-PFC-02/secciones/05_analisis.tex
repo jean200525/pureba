@@ -16,7 +16,7 @@ Encontramos cuatro conflictos. Ninguno se resolvió «por mayoría» ni por pref
 \endhead
 C-1 & \texttt{ENTR-01} revisa el inventario semanalmente; \texttt{ENTR-02} lo hace a diario y también semanal. Si se impone una sola frecuencia, una de las dos prácticas queda mal representada. & Se define la frecuencia por insumo: los perecederos y los de alta rotación se cuentan a diario; el resto, semanal. La conciliación general se mantiene semanal y cada conteo deja la diferencia justificada. & RF-12, RF-14, RF-13 & \texttt{INV-01} (S3)\\
 \hline
-C-2 & El alcance incluye un módulo de IA que sugiere reposición y productos; \texttt{ENTR-01} y \texttt{ENTR-04} piden que el dinero y las decisiones delicadas sigan bajo control humano. Un módulo que decida solo contradice esa petición. & La IA queda como asesor: sugiere, explica con qué datos sugiere y no ejecuta compras ni cobros, ni ajusta el inventario por su cuenta. Toda aceptación o rechazo se registra en la bitácora. & RF-17, RF-18, RF-20 & \texttt{AD-01} (S1 y S5)\\
+C-2 & El alcance incluye un módulo de IA que sugiere reposición y productos; \texttt{ENTR-01} y \texttt{ENTR-04} piden que el dinero y las decisiones delicadas sigan bajo control humano. Un módulo que decida solo contradice esa petición. & La IA queda como asesor: sugiere, explica con qué datos sugiere y no ejecuta compras ni cobros, ni ajusta el inventario por su cuenta. Toda aceptación o rechazo se registra en la bitácora. & RF-17, RF-18, RF-25 & \texttt{AD-01} (S1 y S5)\\
 \hline
 C-3 & El registro en papel y el aviso verbal son rápidos en hora pico; un formulario largo en pantalla puede volver más lento el servicio que el cuaderno. \texttt{ENTR-01} describe comanda en papel y avisos de palabra. & El registro se reduce a los campos mínimos (mesa, ítems, observación) y funciona sin conexión con sincronización posterior. Si el equipo falla, el pedido se puede anotar y capturar después, pero el sistema no obliga a volver al papel. & RF-01, RF-02, RF-22 & Observación S2\\
 \hline
@@ -28,6 +28,32 @@ C-4 & El domicilio necesita dirección y teléfono, y una reserva necesita un no
 }
 
 El conflicto C-1 es el más incómodo porque las dos participantes describen prácticas reales y ninguna está equivocada. Resolverlo con una frecuencia única habría sido más simple, pero habría dejado fuera a una de las dos. C-2 es el que más riesgo tiene para el proyecto: si la IA sugiere y alguien la acepta sin leer, el control humano se vuelve un trámite. Por eso la bitácora registra quién aceptó y qué sugerencia aceptó, y no solo el resultado.
+
+\subsection{Afirmaciones retiradas o reformuladas}
+Al revisar la versión anterior encontramos cuatro afirmaciones que no se sostenían con la evidencia disponible. No las dejamos «suavizadas»: las retiramos o las reformulamos para que digan solo lo que la fuente permite comprobar. La tabla~\ref{tab:afirmaciones} deja el registro, porque una afirmación retirada sin constancia vuelve a aparecer en la siguiente redacción.
+
+{\footnotesize
+\begin{longtable}{|p{4.4cm}|p{6.5cm}|p{4.6cm}|}
+\hline
+\thdr{Afirmación de la versión anterior} & \thdr{Por qué no se sostiene} & \thdr{Qué se afirma ahora}\\
+\hline
+\endfirsthead
+\hline
+\thdr{Afirmación de la versión anterior} & \thdr{Por qué no se sostiene} & \thdr{Qué se afirma ahora}\\
+\hline
+\endhead
+«Las tres entrevistas mencionan la transcripción manual de la comanda.» & Solo \texttt{ENTR-01} describe la comanda en papel que pasa por una ventanilla. \texttt{ENTR-02} habla del aviso de plato listo y \texttt{ENTR-04} de cobros y cierres; ninguna de las dos describe una transcripción. & \texttt{ENTR-01} reporta la comanda en papel; el requisito se apoya en esa fuente y no se atribuye a las tres.\\
+\hline
+«La espera sigue siendo el reclamo principal.» & Ninguna transcripción cuantifica reclamos ni los ordena por frecuencia. \texttt{ENTR-01} describe el aviso con campanita o de palabra, no que la espera sea el reclamo principal. & Sin aviso, el mesero depende de preguntar si el plato está listo. Es un problema descrito, no una jerarquía de reclamos.\\
+\hline
+«Los cambios verbales ocurren a diario.» & \texttt{ENTR-04} registra que hay cambios que no quedan por escrito, pero no informa con qué frecuencia ocurren. & Los cambios de pedido no se registran y generan diferencias entre sala, cocina y caja; la frecuencia queda sin medir.\\
+\hline
+«Estandarizar recetas reduce reprocesos.» & \texttt{ENTR-02} declara que las recetas no están escritas, pero no mide reprocesos ni atribuye su reducción al recetario. & El recetario permite calcular consumo teórico y sostener la sugerencia de reposición; el efecto sobre reprocesos no se midió.\\
+\hline
+\caption{Afirmaciones retiradas y su reemplazo por afirmaciones verificables.}
+\label{tab:afirmaciones}
+\end{longtable}
+}
 
 \subsection{Dependencias entre requisitos}
 La tabla~\ref{tab:dependencias} y la figura~\ref{fig:dependencias} muestran qué requisito necesita de otro para poder verificarse. No es un diagrama de arquitectura: es el orden en que se pueden probar los requisitos sin construir cosas a medias.
@@ -41,7 +67,9 @@ La tabla~\ref{tab:dependencias} y la figura~\ref{fig:dependencias} muestran qué
 \thdr{RF} & \thdr{Depende de} & \thdr{Motivo}\\
 \hline
 \endhead
-RF-02, RF-03 & RF-01 & Sin pedido registrado no hay comanda que enviar ni plato que avisar.\\
+RF-02 & RF-01 & Sin pedido registrado no hay comanda que enviar.\\
+\hline
+RF-03 & RF-02 & Sin comanda en cocina no hay plato que avisar.\\
 \hline
 RF-04 & RF-02 & Solo se modifica un pedido que ya llegó a cocina.\\
 \hline
@@ -55,15 +83,21 @@ RF-11 & RF-09 & Los reportes se calculan sobre ventas cobradas.\\
 \hline
 RF-13, RF-14 & RF-12 & La alerta y la conciliación usan movimientos de inventario.\\
 \hline
-RF-17 & RF-12, RF-14, RF-15, RF-16 & La sugerencia usa existencia, consumo teórico de recetas y precios de compra.\\
+RF-17 & RF-14, RF-15, RF-16 & La sugerencia usa la existencia conciliada (que ya depende de RF-12), el consumo teórico de recetas y los precios de compra.\\
 \hline
 RF-18 & RF-01, RF-16 & La sugerencia se calcula sobre el pedido y el recetario.\\
 \hline
-RF-20 & RF-04, RF-09, RF-14, RF-17, RF-19 & La bitácora registra acciones de otros módulos y necesita saber quién las hizo.\\
+RF-20 & RF-04, RF-09, RF-19 & La bitácora de cambios y cobros necesita esas acciones y saber quién las hizo.\\
 \hline
-RF-21 & RF-01 a RF-20 & El respaldo cubre los datos que producen los demás requisitos.\\
+RF-21 & RF-01 a RF-16, RF-19, RF-20 y RF-22 a RF-25 & El respaldo cubre los datos operativos. No incluye RF-17 ni RF-18: sus sugerencias aún no están validadas y no forman parte del primer corte.\\
 \hline
 RF-22 & RF-01 & La operación sin conexión se prueba sobre el registro de pedidos.\\
+\hline
+RF-23 & RF-01 & El estado se actualiza sobre un pedido ya registrado.\\
+\hline
+RF-24 & RF-04 & La comanda se actualiza cuando cambia un pedido ya enviado.\\
+\hline
+RF-25 & RF-12, RF-17, RF-19 & La bitácora de inventario y de decisiones de IA necesita movimientos, sugerencias y usuarios identificados.\\
 \hline
 \caption{Dependencias entre requisitos funcionales.}
 \label{tab:dependencias}
@@ -72,11 +106,11 @@ RF-22 & RF-01 & La operación sin conexión se prueba sobre el registro de pedid
 \begin{figure}[htbp]
 \centering
 \input{figuras/dependencias}
-\caption{Dependencias principales agrupadas por área. Las flechas van del requisito que se necesita al requisito que depende de él.}
+\caption{Dependencias directas agrupadas por área. Las flechas van del requisito que se necesita al requisito que depende de él. RF-21 no se dibuja porque depende del conjunto de datos operativos y no de un requisito único; la tabla~\ref{tab:dependencias} lo detalla.}
 \label{fig:dependencias}
 \end{figure}
 
-El camino crítico es RF-01 $\rightarrow$ RF-02 $\rightarrow$ RF-03: si el pedido no llega completo a cocina, lo demás pierde sentido. La plataforma (RF-19 y RF-20) condiciona la auditoría, y la IA (RF-17 y RF-18) queda al final porque depende de que existan inventario, recetas y ventas confiables. Ese orden coincide con el MoSCoW de la sección~\ref{sec:moscow}: no es casualidad, es la misma lectura del riesgo.
+El camino crítico es RF-01 $\rightarrow$ RF-02 $\rightarrow$ RF-03 y RF-01 $\rightarrow$ RF-02 $\rightarrow$ RF-04 $\rightarrow$ RF-24: si el pedido no llega completo a cocina, o si la comanda no se corrige cuando cambia, lo demás pierde sentido. La identificación de usuarios (RF-19) condiciona la auditoría (RF-20 y RF-25), y la IA (RF-17 y RF-18) queda al final porque depende de que existan inventario, recetas y ventas confiables. Ese orden coincide con el MoSCoW de la sección~\ref{sec:moscow}: no es casualidad, es la misma lectura del riesgo. La tabla y la figura usan las mismas relaciones; RF-21 no se dibuja porque depende del conjunto de datos operativos y no de un requisito único, y así se indica en la tabla.
 
 \subsection{Completitud}
 La tabla~\ref{tab:completitud} dice qué áreas quedan cubiertas y con qué solidez. La cobertura se mide por requisito verificable y por fuente, no por cantidad de páginas.
@@ -91,7 +125,7 @@ La tabla~\ref{tab:completitud} dice qué áreas quedan cubiertas y con qué soli
 \thdr{Área} & \thdr{Requisitos} & \thdr{Fuente} & \thdr{Estado}\\
 \hline
 \endhead
-Pedidos de sala & RF-01 a RF-04 & \texttt{ENTR-01}, \texttt{ENTR-04} & Cubierta. Falta observación del turno.\\
+Pedidos de sala & RF-01 a RF-04, RF-23, RF-24 & \texttt{ENTR-01}, \texttt{ENTR-02}, \texttt{ENTR-04} & Cubierta. Falta observación del turno.\\
 \hline
 Domicilio & RF-05, RF-06, RF-22 & \texttt{ENTR-01} & Cubierta con una sola fuente. Falta \texttt{DEL-01}.\\
 \hline
@@ -103,7 +137,7 @@ Inventario y compras & RF-12 a RF-16 & \texttt{ENTR-01}, \texttt{ENTR-02} & Cubi
 \hline
 Módulo de IA & RF-17, RF-18 & Alcance de la entrega 1 & Formulada, sin validación de la organización.\\
 \hline
-Usuarios y auditoría & RF-19, RF-20 & Alcance y \texttt{ENTR-04} & Cubierta.\\
+Usuarios y auditoría & RF-19, RF-20, RF-25 & Alcance, \texttt{ENTR-01} y \texttt{ENTR-04} & Cubierta. La parte de IA de RF-25 espera validación con \texttt{AD-01}.\\
 \hline
 Respaldo & RF-21 & Alcance de la entrega 1 & Formulada, sin validación de la organización.\\
 \hline
@@ -116,7 +150,7 @@ Facturación electrónica & — & Fuera de alcance & Excluida a propósito.\\
 \end{longtable}
 }
 
-\paragraph{Qué falta y por qué no lo inventamos.} De los 22 requisitos, 17 salen de las tres entrevistas y 5 del alcance o de los riesgos de la entrega~1. El desbalance es real: caja, domicilio e inventario dependen de una sola persona cada uno. Además no se entrevistó a \texttt{GO-01}, \texttt{COC-01}, \texttt{MES-01}, \texttt{INV-01}, \texttt{DEL-01}, \texttt{CLI-01} ni \texttt{PRO-01}, y la observación del turno no se autorizó. Eso deja tres huecos concretos: las reglas de asignación de mesa en horas pico, el tiempo real de registro de un pedido y la frecuencia de conteo que prefiere quien maneja el inventario. Los requisitos relacionados quedaron redactados para no cerrar esas decisiones por cuenta nuestra.
+\paragraph{Qué falta y por qué no lo inventamos.} De los 25 requisitos, 20 salen de las tres entrevistas y 5 del alcance o de los riesgos de la entrega~1. El desbalance es real: caja, domicilio e inventario dependen de una sola persona cada uno. Además no se entrevistó a \texttt{GO-01}, \texttt{COC-01}, \texttt{MES-01}, \texttt{INV-01}, \texttt{DEL-01}, \texttt{CLI-01} ni \texttt{PRO-01}, y la observación del turno no se autorizó. Eso deja tres huecos concretos: las reglas de asignación de mesa en horas pico, el tiempo real de registro de un pedido y la frecuencia de conteo que prefiere quien maneja el inventario. Los requisitos relacionados quedaron redactados para no cerrar esas decisiones por cuenta nuestra.
 
 \paragraph{Requisitos que se parecen y no son iguales.} RF-13 (alerta por mínimo) y RF-17 (sugerencia de reposición) se confunden fácil: la primera avisa que algo se acabó; la segunda propone cuánto comprar y por qué. RF-12 (movimientos) y RF-14 (conteo y conciliación) también se solapan: la primera registra el día a día; la segunda cierra la diferencia contra el conteo físico. Los separamos porque tienen pruebas distintas y porque mezclarlos habría producido un requisito imposible de verificar.
 
