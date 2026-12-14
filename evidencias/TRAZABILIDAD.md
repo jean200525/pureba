@@ -53,9 +53,9 @@ ningún requisito porque sus datos no se usan. Lo mismo pasa con `EV-05`,
 | RF-06 | `ENTR-01` | EV-03/10/14/18 | CU-05, CU-15 | Should |
 | RF-07 | `ENTR-02` | EV-04/11/15/19 | CU-09 | Could |
 | RF-08 | `ENTR-04` | EV-06/13/17/21 | CU-09 | Should |
-| RF-09 | `ENTR-04` | EV-06/13/17/21 | CU-07 | Must |
+| RF-09 | `ENTR-04` | EV-06/13/17/21 | CU-05, CU-07, CU-08 | Must |
 | RF-10 | `ENTR-04` | EV-06/13/17/21 | CU-08 | Must |
-| RF-11 | `ENTR-04` | EV-06/13/17/21 | CU-10 | Should |
+| RF-11 | `ENTR-04` | EV-06/13/17/21 | CU-08, CU-10 | Should |
 | RF-12 | `ENTR-01`, `ENTR-02` | EV-03/10/14/18, EV-04/11/15/19 | CU-11, CU-14 | Must |
 | RF-13 | `ENTR-01`, `ENTR-02` | EV-03/10/14/18, EV-04/11/15/19 | CU-12, CU-14 | Should |
 | RF-14 | `ENTR-01`, `ENTR-02` | EV-03/10/14/18, EV-04/11/15/19 | CU-14 | Should |
@@ -64,10 +64,10 @@ ningún requisito porque sus datos no se usan. Lo mismo pasa con `EV-05`,
 | RF-17 | Alcance de la entrega 1 | — (decisión de alcance) | CU-14 | Could |
 | RF-18 | Alcance de la entrega 1 | — (decisión de alcance) | CU-06 | Won't |
 | RF-19 | Alcance de la entrega 1 | EV-01, EV-02 | Todos | Must |
-| RF-20 | `ENTR-04` y alcance de la entrega 1 | EV-06/13/17/21 | CU-01, CU-04, CU-05, CU-07, CU-08 | Must |
+| RF-20 | `ENTR-04` y alcance de la entrega 1 | EV-06/13/17/21 | CU-04, CU-05, CU-07, CU-08 | Must |
 | RF-21 | Alcance de la entrega 1 | — (decisión de alcance) | — | Could |
-| RF-22 | Riesgo R5 y restricción tecnológica de la entrega 1 | — (riesgo, no entrevista) | CU-01, CU-05 | Should |
-| RF-23 | `ENTR-01`, `ENTR-02`, `ENTR-04` | EV-03/10/14/18, EV-04/11/15/19, EV-06/13/17/21 | CU-01 | Must |
+| RF-22 | Riesgo R5 y restricción tecnológica de la entrega 1 | — (riesgo, no entrevista) | CU-01, CU-04, CU-05 | Should |
+| RF-23 | `ENTR-01`, `ENTR-02`, `ENTR-04` | EV-03/10/14/18, EV-04/11/15/19, EV-06/13/17/21 | CU-01, CU-05 | Must |
 | RF-24 | `ENTR-01`, `ENTR-04` | EV-03/10/14/18, EV-06/13/17/21 | CU-04 | Must |
 | RF-25 | `ENTR-01`, `ENTR-04` | EV-03/10/14/18, EV-06/13/17/21 | CU-14 | Should |
 | RF-26 | Alcance de la entrega 1 | — (decisión de alcance) | CU-14 | Could |
