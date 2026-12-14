@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[a4paper,top=2cm,bottom=1.8cm,left=1.8cm,right=1.8cm,headheight=26pt]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\usepackage[hidelinks]{hyperref}
+
+\addbibresource{referencias.bib}
+
+\definecolor{uteqgreen}{HTML}{0B7A3B}
+\definecolor{uteqdark}{HTML}{075C2C}
+\definecolor{rowgray}{HTML}{F2F4F3}
+\definecolor{boxbg}{HTML}{F7F9F8}
+\definecolor{moscowmust}{HTML}{FDECEA}
+\definecolor{moscowshould}{HTML}{FFF4E0}
+\definecolor{moscowcould}{HTML}{EAF4EA}
+\definecolor{moscowwont}{HTML}{EDEDED}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\thdr}[1]{\cellcolor{uteqgreen}\textcolor{white}{\textbf{#1}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize UTEQ $\cdot$ Ingenier\'ia de Requerimientos (ISR-401) $\cdot$ SPA 2026--2027}
+\rhead{\footnotesize TA-PFC-02 -- Entrega 2}
+\lfoot{\footnotesize SGR-IA -- El Balc\'on Restaurant (Quevedo)}
+\rfoot{\footnotesize P\'agina \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\renewcommand{\arraystretch}{1.0}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{0.6cm}
+    {\Large\textbf{\textcolor{uteqdark}{UNIVERSIDAD T\'ECNICA ESTATAL DE QUEVEDO}}}\\[0.25cm]
+    {\large Facultad de Ciencias de la Computaci\'on}\\[0.15cm]
+    {\large Carrera de Ingenier\'ia de Software}\\[0.8cm]
+
+    \textcolor{uteqgreen}{\rule{\linewidth}{1.5pt}}\\[0.5cm]
+    {\LARGE\textbf{TA-PFC-02 -- ENTREGA 2}}\\[0.3cm]
+    {\Large Elicitaci\'on con evidencias, an\'alisis, priorizaci\'on y casos de uso}\\[0.45cm]
+    \textcolor{uteqgreen}{\rule{\linewidth}{1.0pt}}\\[0.8cm]
+
+    \begin{tcolorbox}[colback=boxbg,colframe=uteqgreen,boxrule=0.8pt,arc=2mm,title={\textbf{Proyecto Fin de Curso}}]
+        \centering
+        \textbf{Sistema de Gesti\'on para Restaurante con M\'odulo de Inteligencia Artificial (SGR-IA)}\\
+        \textbf{Organizaci\'on cliente: El Balc\'on Restaurant, Quevedo, Los R\'ios}
+    \end{tcolorbox}
+
+    \vspace{0.7cm}
+
+    \noindent\begin{tabularx}{\linewidth}{|p{0.30\linewidth}|Y|}
+        \hline
+        \thdr{Campo} & \thdr{Detalle}\\
+        \hline
+        Asignatura & Ingenier\'ia de Requerimientos (ISR-401) --- 4.\textsuperscript{o} Nivel, Paralelo B\\
+        \hline
+        \rowcolor{rowgray} Docente & Gleiston Cicer\'on Guerrero Ulloa, PhD\\
+        \hline
+        Unidad y semana & Unidades 2 y 3 --- Semana 9 del s\'ilabo\\
+        \hline
+        \rowcolor{rowgray} Per\'iodo acad\'emico & Segundo Per\'iodo Acad\'emico Ordinario (SPA) 2026--2027\\
+        \hline
+        Apertura y cierre & 21 de diciembre de 2026 --- 26 de diciembre de 2026, 23:59\\
+        \hline
+        \rowcolor{rowgray} Equipo & Robinson Espinoza Jeanpierre (l\'ider)\\
+        & Naranjo Alfonzo Anthony Alexander\\
+        & S\'anchez Centeno Roselyn Andreina\\
+        \hline
+        Repositorio & \url{https://github.com/jean200525/pureba}\\
+        \hline
+    \end{tabularx}
+
+    \vfill
+    {\normalsize Quevedo, Los R\'ios, Ecuador}\\
+    {\normalsize Diciembre de 2026}
+\end{titlepage}
+% La portada no incrementa el contador de pagina; se ajusta para que el pie
+% coincida con el total fisico de paginas del PDF.
+\addtocounter{page}{1}
+
+\tableofcontents
+\newpage
+
+\input{secciones/01_intro}
+\input{secciones/02_correcciones}
+\input{secciones/03_ejecucion}
+\input{secciones/04_requisitos}
+\input{secciones/05_analisis}
+\input{secciones/06_moscow}
+\input{secciones/07_casos_uso}
+\input{secciones/08_trazabilidad}
+
+% ==============================================================================
+% DECLARACION DE USO DE IA
+% Pendiente: la escribe el equipo y la revisa Jeanpierre. No se redacta aqui.
+% ==============================================================================
+
+\printbibliography[title={Referencias}]
+
+\end{document}
