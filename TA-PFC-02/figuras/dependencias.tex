@@ -1,0 +1,61 @@
+\begin{tikzpicture}[
+    every node/.style={font=\scriptsize},
+    req/.style={draw=black!65,rounded corners=1pt,fill=white,minimum width=1.05cm,minimum height=0.45cm,inner sep=1.5pt},
+    arr/.style={-Stealth,draw=black!65,line width=0.4pt}
+]
+% ---------------- Ventas y pedidos ----------------
+\node[req] (r01) at (0,0) {RF-01};
+\node[req] (r02) at (0,-1.0) {RF-02};
+\node[req] (r03) at (0,-2.0) {RF-03};
+\node[req] (r04) at (1.45,-1.0) {RF-04};
+\node[req] (r05) at (2.9,0) {RF-05};
+\node[req] (r06) at (2.9,-1.0) {RF-06};
+\node[req] (r09) at (1.45,-2.0) {RF-09};
+\node[req] (r10) at (1.45,-3.0) {RF-10};
+\node[req] (r11) at (2.9,-3.0) {RF-11};
+\node[req] (r22) at (2.9,-4.0) {RF-22};
+
+\draw[arr] (r01) -- (r02);
+\draw[arr] (r02) -- (r03);
+\draw[arr] (r02) -- (r04);
+\draw[arr] (r01) -- (r09);
+\draw[arr] (r09) -- (r10);
+\draw[arr] (r09) -- (r11);
+\draw[arr] (r05) -- (r06);
+\draw[arr] (r01) -- (r05);
+\draw[arr] (r01) -- (r22);
+
+\node[font=\scriptsize\bfseries] at (1.45,-4.6) {Ventas y pedidos};
+
+% ---------------- Inventario ----------------
+\node[req] (r12) at (6.1,0) {RF-12};
+\node[req] (r13) at (5.4,-1.0) {RF-13};
+\node[req] (r14) at (6.8,-1.0) {RF-14};
+\node[req] (r15) at (8.2,-1.0) {RF-15};
+\node[req] (r16) at (6.8,-2.0) {RF-16};
+\node[req] (r17) at (6.8,-3.0) {RF-17};
+\node[req] (r18) at (8.2,-3.0) {RF-18};
+
+\draw[arr] (r12) -- (r13);
+\draw[arr] (r12) -- (r14);
+\draw[arr] (r14) -- (r17);
+\draw[arr] (r15) -- (r17);
+\draw[arr] (r16) -- (r17);
+\draw[arr] (r16) -- (r18);
+
+\node[font=\scriptsize\bfseries] at (6.8,-3.9) {Inventario e IA};
+
+% ---------------- Plataforma ----------------
+\node[req] (r19) at (11.3,0) {RF-19};
+\node[req] (r20) at (11.3,-1.0) {RF-20};
+\node[req] (r21) at (11.3,-2.0) {RF-21};
+
+\draw[arr] (r19) -- (r20);
+\draw[arr] (r20) -- (r21);
+
+\node[font=\scriptsize\bfseries] at (11.3,-2.9) {Plataforma y control};
+
+% ---------------- Enlaces entre areas ----------------
+\draw[arr,dashed] (r01) to[bend left=12] (r12);
+\draw[arr,dashed] (r16) to[bend left=10] (r18);
+\end{tikzpicture}

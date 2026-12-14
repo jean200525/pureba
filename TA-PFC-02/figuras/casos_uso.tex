@@ -1,0 +1,82 @@
+﻿\newcommand{\actorL}[3]{%
+\begin{scope}[shift={(#2,#3)}]
+    \draw[line width=0.5pt] (0,0) circle (1.4mm);
+    \draw[line width=0.5pt] (0,-1.4mm) -- (0,-4.6mm);
+    \draw[line width=0.5pt] (-2.1mm,-2.6mm) -- (2.1mm,-2.6mm);
+    \draw[line width=0.5pt] (0,-4.6mm) -- (-1.8mm,-7.2mm);
+    \draw[line width=0.5pt] (0,-4.6mm) -- (1.8mm,-7.2mm);
+    \node[font=\scriptsize,align=right,text width=1.9cm,inner sep=0pt,anchor=north east] at (0.45,-8mm) {#1};
+\end{scope}}
+
+\newcommand{\actorR}[3]{%
+\begin{scope}[shift={(#2,#3)}]
+    \draw[line width=0.5pt] (0,0) circle (1.4mm);
+    \draw[line width=0.5pt] (0,-1.4mm) -- (0,-4.6mm);
+    \draw[line width=0.5pt] (-2.1mm,-2.6mm) -- (2.1mm,-2.6mm);
+    \draw[line width=0.5pt] (0,-4.6mm) -- (-1.8mm,-7.2mm);
+    \draw[line width=0.5pt] (0,-4.6mm) -- (1.8mm,-7.2mm);
+    \node[font=\scriptsize,align=left,text width=1.9cm,inner sep=0pt,anchor=north west] at (0.45,-8mm) {#1};
+\end{scope}}
+
+\begin{tikzpicture}[
+    uc/.style={draw=black!70,ellipse,align=center,text width=2.55cm,minimum height=0.72cm,inner sep=1pt,font=\scriptsize},
+    link/.style={draw=black!55,line width=0.35pt},
+    inc/.style={draw=black!55,line width=0.35pt,dashed,-Stealth}
+]
+% Limite del sistema
+\draw[draw=black!70,line width=0.7pt] (3.3,-0.6) rectangle (12.9,11.6);
+\node[font=\scriptsize\bfseries] at (8.1,11.85) {SGR-IA};
+
+% Actores izquierda
+\actorL{MES-01\\Mesero}{1.55}{10.1}
+\actorL{COC-01\\Cocina}{1.55}{7.7}
+\actorL{DEL-01\\Repartidor}{1.55}{2.8}
+
+% Actores derecha
+\actorR{AD-01\\Administrador}{14.45}{10.5}
+\actorR{INV-01\\Inventario}{14.45}{7.3}
+\actorR{CAJ-01\\Cajero}{14.45}{3.9}
+\actorR{M\'odulo IA\\(secundario)}{14.45}{1.1}
+
+% Casos de uso columna izquierda
+\node[uc] (uc01) at (5.65,10.8) {CU-01 Registrar pedido de sala};
+\node[uc] (uc02) at (5.65,9.4) {CU-02 Enviar comanda a cocina};
+\node[uc] (uc03) at (5.65,7.9) {CU-03 Actualizar estado y avisar};
+\node[uc] (uc05) at (5.65,6.4) {CU-05 Registrar pedido a domicilio};
+\node[uc] (uc09) at (5.65,4.7) {CU-09 Gestionar reserva y solicitud};
+\node[uc] (uc15) at (5.65,3.0) {CU-15 Consultar estado de entrega};
+
+% Casos de uso columna derecha
+\node[uc] (uc10) at (10.55,10.8) {CU-10 Consultar reportes de ventas};
+\node[uc] (uc11) at (10.55,9.34) {CU-11 Registrar movimiento de inventario};
+\node[uc] (uc12) at (10.55,7.88) {CU-12 Emitir alerta de reposici\'on};
+\node[uc] (uc13) at (10.55,6.42) {CU-13 Registrar compra y proveedor};
+\node[uc] (uc14) at (10.55,4.96) {CU-14 Sugerir reposici\'on (IA)};
+\node[uc] (uc07) at (10.55,3.5) {CU-07 Cobrar pedido};
+\node[uc] (uc08) at (10.55,2.04) {CU-08 Cerrar caja};
+\node[uc] (uc06) at (10.55,0.58) {CU-06 Sugerir complementarios (IA)};
+
+% Asociaciones actores - casos de uso
+\draw[link] (1.76,10.1) -- (uc01.west);
+\draw[link] (1.76,10.1) -- (uc03.west);
+\draw[link] (1.76,10.1) -- (uc05.west);
+\draw[link] (1.76,10.1) -- (uc09.west);
+\draw[link] (1.76,7.7) -- (uc03.west);
+\draw[link] (1.76,2.8) -- (uc15.west);
+
+\draw[link] (14.24,10.5) -- (uc10.east);
+\draw[link] (14.24,10.5) -- (uc13.east);
+\draw[link] (14.24,10.5) -- (uc08.east);
+\draw[link] (14.24,7.3) -- (uc11.east);
+\draw[link] (14.24,7.3) -- (uc12.east);
+\draw[link] (14.24,7.3) -- (uc13.east);
+\draw[link] (14.24,7.3) -- (uc14.east);
+\draw[link] (14.24,3.9) -- (uc07.east);
+\draw[link] (14.24,3.9) -- (uc08.east);
+\draw[link] (14.24,1.1) -- (uc06.east);
+\draw[link] (14.24,1.1) -- (uc14.east);
+
+% Relaciones include
+\draw[inc] (uc01.south) -- node[right,font=\scriptsize] {\guillemotleft include\guillemotright} (uc02.north);
+\draw[inc] (uc05.east) to[bend right=45] node[right,font=\scriptsize,pos=0.5] {\guillemotleft include\guillemotright} (uc02.east);
+\end{tikzpicture}

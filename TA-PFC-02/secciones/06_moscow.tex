@@ -1,0 +1,72 @@
+\section{Priorización MoSCoW}
+\label{sec:moscow}
+
+Priorizamos los 22 requisitos con MoSCoW. La categoría no mide dificultad técnica: mide cuánto duele que falte en la primera versión operativa y qué riesgo se asume si se posterga. La tabla~\ref{tab:moscow} recoge la decisión y su justificación; después explico los criterios que usamos para no caer en «todo es Must».
+
+\begin{longtable}{|p{1.1cm}|p{1.85cm}|p{12.5cm}|}
+\hline
+\thdr{ID} & \thdr{Prioridad} & \thdr{Justificación (valor de negocio y riesgo)}\\
+\hline
+\endfirsthead
+\hline
+\thdr{ID} & \thdr{Prioridad} & \thdr{Justificación (valor de negocio y riesgo)}\\
+\hline
+\endhead
+RF-01 & \cellcolor{moscowmust}\textbf{Must} & Es la base de todo el flujo: sin pedido registrado no hay comanda, cobro ni reporte. No tenerlo deja el proyecto sin producto.\\
+\hline
+RF-02 & \cellcolor{moscowmust}\textbf{Must} & Ataca el error que las tres entrevistas mencionan: la transcripción manual de la comanda. Es el mayor valor por menor riesgo.\\
+\hline
+RF-03 & \cellcolor{moscowmust}\textbf{Must} & Sin aviso de plato listo se mantiene el grito y la campanita, y la espera sigue siendo el reclamo principal.\\
+\hline
+RF-04 & \cellcolor{moscowmust}\textbf{Must} & Los cambios verbales ocurren a diario; si el sistema no los registra, el pedido digital queda peor que el papel y se abandona.\\
+\hline
+RF-09 & \cellcolor{moscowmust}\textbf{Must} & El cobro es donde se maneja el dinero. Sin registro de medios de pago no hay cierre confiable.\\
+\hline
+RF-10 & \cellcolor{moscowmust}\textbf{Must} & El cierre de caja de aproximadamente una hora o más es la molestia más concreta de \texttt{ENTR-04}. Es el ahorro más visible.\\
+\hline
+RF-12 & \cellcolor{moscowmust}\textbf{Must} & Sin movimientos de inventario no hay alerta ni conciliación, y el control de insumos queda igual que el cuaderno.\\
+\hline
+RF-19 & \cellcolor{moscowmust}\textbf{Must} & El dinero y los datos personales exigen saber quién hizo qué. Sin roles, la bitácora no sirve y la LOPDP queda sin control.\\
+\hline
+RF-05 & \cellcolor{moscowshould}\textbf{Should} & El domicilio es parte de la operación y hoy se pierde en hojas. Se posterga porque depende de una sola fuente y de datos personales.\\
+\hline
+RF-06 & \cellcolor{moscowshould}\textbf{Should} & Resuelve la pregunta «¿ya salió?» sin llamar. Es valioso, pero puede convivir un turno con el aviso por WhatsApp.\\
+\hline
+RF-08 & \cellcolor{moscowshould}\textbf{Should} & Las alergias y celebraciones mal registradas tienen costo alto. Se posterga solo si el registro de pedido ya incluye observaciones.\\
+\hline
+RF-11 & \cellcolor{moscowshould}\textbf{Should} & El resumen semanal que recibe el dueño es un pedido explícito de \texttt{ENTR-04}, pero se puede obtener del cierre diario al inicio.\\
+\hline
+RF-13 & \cellcolor{moscowshould}\textbf{Should} & Evita los días sin servicio que reporta \texttt{ENTR-01}. Se posterga si el conteo manual ya cubre los insumos críticos.\\
+\hline
+RF-14 & \cellcolor{moscowshould}\textbf{Should} & Es la resolución del conflicto C-1 y da trazabilidad al inventario. Sin ella, la alerta y la sugerencia pierden sustento.\\
+\hline
+RF-15 & \cellcolor{moscowshould}\textbf{Should} & Comparar precios es una práctica declarada en \texttt{ENTR-02} y la compra la decide la jefa según \texttt{ENTR-01}. Ahorra dinero, pero no bloquea la operación del turno.\\
+\hline
+RF-16 & \cellcolor{moscowshould}\textbf{Should} & Estandarizar recetas reduce reprocesos, aunque hoy se cocina sin recetario y el local no se detiene por eso.\\
+\hline
+RF-20 & \cellcolor{moscowshould}\textbf{Should} & La auditoría sostiene la confianza en el sistema y en la IA. Se posterga solo después de RF-19, del que depende.\\
+\hline
+RF-22 & \cellcolor{moscowshould}\textbf{Should} & La conectividad del local es un riesgo declarado (R5). Sin modo local, una caída detiene el servicio.\\
+\hline
+RF-07 & \cellcolor{moscowcould}\textbf{Could} & Las reservas se anotan por mesa y generan cruces, pero no sabemos su volumen: \texttt{ENTR-02} no dio cifras. Se implementa si sobra tiempo.\\
+\hline
+RF-17 & \cellcolor{moscowcould}\textbf{Could} & Es el valor diferencial del módulo de IA, pero depende de inventario, recetas y precios confiables. Hacerlo antes sería decorar datos malos.\\
+\hline
+RF-21 & \cellcolor{moscowcould}\textbf{Could} & El respaldo se puede cubrir al inicio con una copia manual. Automatizarlo es deseable, no crítico para el primer turno.\\
+\hline
+RF-18 & \cellcolor{moscowwont}\textbf{Won't} & No entra en esta iteración: depende del recetario y de validar con \texttt{AD-01} si la venta cruzada le interesa. El riesgo de distraer al mesero supera el beneficio sin esa validación.\\
+\hline
+\caption{Priorización MoSCoW con justificación por valor y riesgo.}
+\label{tab:moscow}
+\end{longtable}
+
+\subsection{Cómo quedó repartido}
+El resultado es 8 \textbf{Must}, 10 \textbf{Should}, 3 \textbf{Could} y 1 \textbf{Won't}. Dejamos el Must pequeño a propósito. Un Must que no se puede terminar en el primer corte arrastra al equipo a prometer lo que no alcanza, y en este proyecto el primer corte pesa sobre la nota individual. Los ocho Must forman el mínimo operativo: registrar el pedido, mandarlo a cocina, avisar cuando está listo, registrar cambios, cobrar, cerrar caja, mover inventario y controlar quién entra.
+
+Los Should son mejoras que el local puede absorber con su práctica actual durante unas semanas: el domicilio sigue por WhatsApp, el resumen semanal se arma a mano y el inventario se cuenta en cuaderno. Postergarlos no rompe el servicio, aunque mantiene el trabajo manual que queremos reducir.
+
+\subsection{Por qué la IA no quedó en Must}
+El módulo de IA es la parte más llamativa del proyecto y la más fácil de vender mal. Si las existencias están mal capturadas, una sugerencia de reposición parece inteligente y es peligrosa. Por eso RF-17 quedó en Could y RF-18 en Won't: primero necesitamos datos confiables de inventario y ventas, y una validación con \texttt{AD-01} sobre qué decisiones acepta delegar. Esta es una decisión de riesgo, no de gusto: prefiero que la IA llegue tarde y con datos buenos a que llegue temprano y nadie confíe en ella.
+
+\subsection{Relación con las dependencias}
+El orden de MoSCoW respeta la figura~\ref{fig:dependencias}. Los Must no dependen de ningún Could ni de ningún Won't, y los Should que sí dependen de Must (RF-06 de RF-05, RF-20 de RF-19, RF-14 de RF-12) se pueden construir en cuanto el Must esté probado. RF-22 es Should y depende de RF-01, así que entra junto con el registro de pedidos, no antes.
