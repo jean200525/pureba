@@ -1,0 +1,124 @@
+\section{Análisis de requisitos}
+\label{sec:analisis}
+
+\subsection{Conflictos y su resolución}
+Encontramos cuatro conflictos. Ninguno se resolvió «por mayoría» ni por preferencia del equipo: cada uno tiene una decisión escrita, los requisitos que toca y la validación que falta. La tabla~\ref{tab:conflictos} los resume.
+
+{\footnotesize
+\begin{longtable}{|p{1.0cm}|p{3.9cm}|p{5.9cm}|p{2.5cm}|p{1.8cm}|}
+\hline
+\thdr{ID} & \thdr{Posiciones en conflicto} & \thdr{Resolución adoptada} & \thdr{Requisitos} & \thdr{Validación}\\
+\hline
+\endfirsthead
+\hline
+\thdr{ID} & \thdr{Posiciones en conflicto} & \thdr{Resolución adoptada} & \thdr{Requisitos} & \thdr{Validación}\\
+\hline
+\endhead
+C-1 & \texttt{ENTR-01} revisa el inventario semanalmente; \texttt{ENTR-02} lo hace a diario y también semanal. Si se impone una sola frecuencia, una de las dos prácticas queda mal representada. & Se define la frecuencia por insumo: los perecederos y los de alta rotación se cuentan a diario; el resto, semanal. La conciliación general se mantiene semanal y cada conteo deja la diferencia justificada. & RF-12, RF-14, RF-13 & \texttt{INV-01} (S3)\\
+\hline
+C-2 & El alcance incluye un módulo de IA que sugiere reposición y productos; \texttt{ENTR-01} y \texttt{ENTR-04} piden que el dinero y las decisiones delicadas sigan bajo control humano. Un módulo que decida solo contradice esa petición. & La IA queda como asesor: sugiere, explica con qué datos sugiere y no ejecuta compras ni cobros, ni ajusta el inventario por su cuenta. Toda aceptación o rechazo se registra en la bitácora. & RF-17, RF-18, RF-20 & \texttt{AD-01} (S1 y S5)\\
+\hline
+C-3 & El registro en papel y el aviso verbal son rápidos en hora pico; un formulario largo en pantalla puede volver más lento el servicio que el cuaderno. \texttt{ENTR-01} describe comanda en papel y avisos de palabra. & El registro se reduce a los campos mínimos (mesa, ítems, observación) y funciona sin conexión con sincronización posterior. Si el equipo falla, el pedido se puede anotar y capturar después, pero el sistema no obliga a volver al papel. & RF-01, RF-02, RF-22 & Observación S2\\
+\hline
+C-4 & El domicilio necesita dirección y teléfono, y una reserva necesita un nombre; la LOPDP y la entrega~1 piden minimizar datos personales y no publicarlos. & Solo se piden los datos necesarios para operar: dirección y teléfono en domicilio, nombre o referencia en la reserva. Se muestran enmascarados a quien no los necesita, se conservan solo el tiempo operativo y nunca se publican en el repositorio. & RF-05, RF-07, RF-19 & \texttt{AD-01} (política de datos)\\
+\hline
+\caption{Conflictos identificados, decisión y validación pendiente.}
+\label{tab:conflictos}
+\end{longtable}
+}
+
+El conflicto C-1 es el más incómodo porque las dos participantes describen prácticas reales y ninguna está equivocada. Resolverlo con una frecuencia única habría sido más simple, pero habría dejado fuera a una de las dos. C-2 es el que más riesgo tiene para el proyecto: si la IA sugiere y alguien la acepta sin leer, el control humano se vuelve un trámite. Por eso la bitácora registra quién aceptó y qué sugerencia aceptó, y no solo el resultado.
+
+\subsection{Dependencias entre requisitos}
+La tabla~\ref{tab:dependencias} y la figura~\ref{fig:dependencias} muestran qué requisito necesita de otro para poder verificarse. No es un diagrama de arquitectura: es el orden en que se pueden probar los requisitos sin construir cosas a medias.
+
+\begin{longtable}{|p{1.3cm}|p{3.0cm}|p{9.6cm}|}
+\hline
+\thdr{RF} & \thdr{Depende de} & \thdr{Motivo}\\
+\hline
+\endfirsthead
+\hline
+\thdr{RF} & \thdr{Depende de} & \thdr{Motivo}\\
+\hline
+\endhead
+RF-02, RF-03 & RF-01 & Sin pedido registrado no hay comanda que enviar ni plato que avisar.\\
+\hline
+RF-04 & RF-02 & Solo se modifica un pedido que ya llegó a cocina.\\
+\hline
+RF-06 & RF-05 & El estado se consulta sobre un pedido a domicilio existente.\\
+\hline
+RF-09 & RF-01 & El cobro necesita un pedido con ítems y total.\\
+\hline
+RF-10 & RF-09 & El cierre suma pagos ya registrados.\\
+\hline
+RF-11 & RF-09 & Los reportes se calculan sobre ventas cobradas.\\
+\hline
+RF-13, RF-14 & RF-12 & La alerta y la conciliación usan movimientos de inventario.\\
+\hline
+RF-17 & RF-12, RF-14, RF-15, RF-16 & La sugerencia usa existencia, consumo teórico de recetas y precios de compra.\\
+\hline
+RF-18 & RF-01, RF-16 & La sugerencia se calcula sobre el pedido y el recetario.\\
+\hline
+RF-20 & RF-04, RF-09, RF-14, RF-17, RF-19 & La bitácora registra acciones de otros módulos y necesita saber quién las hizo.\\
+\hline
+RF-21 & RF-01 a RF-20 & El respaldo cubre los datos que producen los demás requisitos.\\
+\hline
+RF-22 & RF-01 & La operación sin conexión se prueba sobre el registro de pedidos.\\
+\hline
+\caption{Dependencias entre requisitos funcionales.}
+\label{tab:dependencias}
+\end{longtable}
+
+\begin{figure}[htbp]
+\centering
+\input{figuras/dependencias}
+\caption{Dependencias principales agrupadas por área. Las flechas van del requisito que se necesita al requisito que depende de él.}
+\label{fig:dependencias}
+\end{figure}
+
+El camino crítico es RF-01 $\rightarrow$ RF-02 $\rightarrow$ RF-03: si el pedido no llega completo a cocina, lo demás pierde sentido. La plataforma (RF-19 y RF-20) condiciona la auditoría, y la IA (RF-17 y RF-18) queda al final porque depende de que existan inventario, recetas y ventas confiables. Ese orden coincide con el MoSCoW de la sección~\ref{sec:moscow}: no es casualidad, es la misma lectura del riesgo.
+
+\subsection{Completitud}
+La tabla~\ref{tab:completitud} dice qué áreas quedan cubiertas y con qué solidez. La cobertura se mide por requisito verificable y por fuente, no por cantidad de páginas.
+
+{\footnotesize
+\begin{longtable}{|p{3.2cm}|p{1.9cm}|p{4.0cm}|p{5.9cm}|}
+\hline
+\thdr{Área} & \thdr{Requisitos} & \thdr{Fuente} & \thdr{Estado}\\
+\hline
+\endfirsthead
+\hline
+\thdr{Área} & \thdr{Requisitos} & \thdr{Fuente} & \thdr{Estado}\\
+\hline
+\endhead
+Pedidos de sala & RF-01 a RF-04 & \texttt{ENTR-01}, \texttt{ENTR-04} & Cubierta. Falta observación del turno.\\
+\hline
+Domicilio & RF-05, RF-06, RF-22 & \texttt{ENTR-01} & Cubierta con una sola fuente. Falta \texttt{DEL-01}.\\
+\hline
+Reservas y solicitudes & RF-07, RF-08 & \texttt{ENTR-02}, \texttt{ENTR-04} & Cubierta. Falta confirmar reglas de asignación de mesa.\\
+\hline
+Caja y ventas & RF-09 a RF-11 & \texttt{ENTR-04} & Cubierta con una sola fuente.\\
+\hline
+Inventario y compras & RF-12 a RF-16 & \texttt{ENTR-01}, \texttt{ENTR-02} & Cubierta con conflicto C-1 resuelto provisionalmente.\\
+\hline
+Módulo de IA & RF-17, RF-18 & Alcance de la entrega 1 & Formulada, sin validación de la organización.\\
+\hline
+Usuarios y auditoría & RF-19, RF-20 & Alcance y \texttt{ENTR-04} & Cubierta.\\
+\hline
+Respaldo & RF-21 & Alcance de la entrega 1 & Formulada, sin validación de la organización.\\
+\hline
+Gestión de personal & — & No elicitada & No cubierta. Queda para una iteración posterior.\\
+\hline
+Facturación electrónica & — & Fuera de alcance & Excluida a propósito.\\
+\hline
+\caption{Cobertura por área funcional.}
+\label{tab:completitud}
+\end{longtable}
+}
+
+\paragraph{Qué falta y por qué no lo inventamos.} De los 22 requisitos, 17 salen de las tres entrevistas y 5 del alcance o de los riesgos de la entrega~1. El desbalance es real: caja, domicilio e inventario dependen de una sola persona cada uno. Además no se entrevistó a \texttt{GO-01}, \texttt{COC-01}, \texttt{MES-01}, \texttt{INV-01}, \texttt{DEL-01}, \texttt{CLI-01} ni \texttt{PRO-01}, y la observación del turno no se autorizó. Eso deja tres huecos concretos: las reglas de asignación de mesa en horas pico, el tiempo real de registro de un pedido y la frecuencia de conteo que prefiere quien maneja el inventario. Los requisitos relacionados quedaron redactados para no cerrar esas decisiones por cuenta nuestra.
+
+\paragraph{Requisitos que se parecen y no son iguales.} RF-13 (alerta por mínimo) y RF-17 (sugerencia de reposición) se confunden fácil: la primera avisa que algo se acabó; la segunda propone cuánto comprar y por qué. RF-12 (movimientos) y RF-14 (conteo y conciliación) también se solapan: la primera registra el día a día; la segunda cierra la diferencia contra el conteo físico. Los separamos porque tienen pruebas distintas y porque mezclarlos habría producido un requisito imposible de verificar.
+
+\paragraph{Consistencia.} Revisamos que ningún requisito contradiga otro. El único choque posible era C-2 (IA que actúa sola), y quedó cerrado con la confirmación humana obligatoria. Los requisitos de esta entrega no usan metas numéricas no acordadas: las metas de la entrega~1 siguen pendientes de validación y no se colaron como criterios de aceptación.
+

@@ -1,0 +1,70 @@
+\section{Ejecución del plan de elicitación}
+\label{sec:ejecucion}
+
+\subsection{Estado real de las sesiones}
+La tabla~\ref{tab:sesiones_ejecutadas} compara lo planificado en la entrega~1 con lo que efectivamente ocurrió. La columna «Estado» no es un adorno: hay sesiones que no se hicieron y lo decimos. Las tres entrevistas que sí se ejecutaron usaron el guion \texttt{INS-ENT-01}, de 45 preguntas, aplicado por el líder del equipo con registro anónimo.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|p{1.1cm}|p{2.6cm}|p{3.1cm}|p{2.3cm}|X|}
+\hline
+\thdr{Sesión} & \thdr{Participante} & \thdr{Técnica aplicada} & \thdr{Fecha} & \thdr{Estado y evidencia}\\
+\hline
+ENTR-01 & Atención al cliente y apoyo en cocina & Entrevista semiestructurada, 45 preguntas & 18/11/2026 (video: 17/11, 23:11, hora local) & Ejecutada. Video, audio, transcripción y consentimiento.\\
+\hline
+ENTR-02 & Ayudante de cocina & Entrevista semiestructurada por Teams & 18/11/2026, 23:18 & Ejecutada. Grabación de Teams, audio, transcripción y consentimiento.\\
+\hline
+ENTR-03 & Auxiliar de cocina & Entrevista semiestructurada & 21/11/2026, 14:46 (video) & Descartada. El PDF de transcripción es del 20/11; no hay transcripción hecha del video. Se repite.\\
+\hline
+ENTR-04 & Cajera & Entrevista semiestructurada, 45 preguntas & 20/11/2026 & Ejecutada. Video, audio, transcripción y consentimiento.\\
+\hline
+S1 & AD-01 y GO-01 & Entrevista y taller de flujos & — & No ejecutada. Sin agenda confirmada.\\
+\hline
+S2 & MES-01 y COC-01 & Observación en turno & — & No ejecutada. No hubo autorización de observación en sala.\\
+\hline
+S3 & CAJ-01 e INV-01 & Entrevista y cuestionario & — & No ejecutada. CAJ-01 se cubrió parcialmente con \texttt{ENTR-04}.\\
+\hline
+S4 & DEL-01 y CLI-01 & Cuestionario breve & — & No ejecutada.\\
+\hline
+S5 & AD-01 y GO-01 & Validación del contexto & — & No ejecutada. Es la validación pendiente que arrastra la entrega~1.\\
+\hline
+\end{tabularx}
+\caption{Plan de elicitación de la entrega 1 frente a lo ejecutado.}
+\label{tab:sesiones_ejecutadas}
+\end{table}
+
+\subsection{Evidencia que sostiene cada sesión}
+Cada entrevista tiene cuatro piezas con el mismo código: transcripción, video, audio y consentimiento firmado. La tabla~\ref{tab:evidencia_sesiones} las resume y remite al manifiesto, donde constan nombre de archivo, fecha, duración y huella SHA-256. Los originales no se publican; el repositorio solo conserva el registro verificable.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|p{1.6cm}|p{2.6cm}|X|p{2.6cm}|}
+\hline
+\thdr{Código} & \thdr{Evidencia} & \thdr{Piezas en el manifiesto} & \thdr{Uso en esta entrega}\\
+\hline
+ENTR-01 & Transcripción, video, audio y consentimiento & EV-03, EV-10, EV-14, EV-18 & Fuente de RF-01 a RF-03, RF-05, RF-06 y RF-12 a RF-15\\
+\hline
+ENTR-02 & Transcripción, video, audio y consentimiento & EV-04, EV-11, EV-15, EV-19 & Fuente de RF-01, RF-03, RF-07 y RF-12 a RF-16\\
+\hline
+ENTR-04 & Transcripción, video, audio y consentimiento & EV-06, EV-13, EV-17, EV-21 & Fuente de RF-01, RF-04, RF-08 a RF-11 y RF-20\\
+\hline
+Documento & Carta de aceptación firmada & EV-01 & Autoriza el estudio y el tratamiento de datos\\
+\hline
+Documento & Registro de primer contacto (AD-01) & EV-02 & Origen del contacto y de la autorización\\
+\hline
+Instrumento & Guion de 45 preguntas corregido & INS-ENT-01 & Instrumento aplicado en las tres entrevistas\\
+\hline
+\end{tabularx}
+\caption{Evidencias por sesión y uso en la formulación de requisitos.}
+\label{tab:evidencia_sesiones}
+\end{table}
+
+\subsection{Qué tipos de evidencia tenemos y cuáles no}
+Tenemos fotografías de los cuatro consentimientos firmados, videos y audios de las cuatro sesiones, las transcripciones de tres de ellas, la carta de aceptación de la organización y el registro de primer contacto. No tenemos fotografías del entorno ni del local: \texttt{ENTR-02} y \texttt{ENTR-04} no autorizaron fotografías, y la entrega~1 dejó constancia de eso. Tampoco levantamos actas firmadas de cada sesión: el papel de acta lo cumplen el registro de contacto y las transcripciones, y así queda dicho para que no se lea como un faltante oculto.
+
+La consecuencia práctica es que los requisitos de esta entrega se apoyan en lo que las personas declararon en entrevista y en los documentos de aceptación, no en observación directa del turno. Por eso la sección~\ref{sec:analisis} marca como pendientes los requisitos que necesitan validación con roles que no se entrevistaron.
+
+\subsection{De lo elicitado a los requisitos}
+Usamos las ocho perspectivas de la entrega~1 como puente entre la entrevista y el requisito. Cada afirmación con respaldo se convirtió en una necesidad y luego en un requisito funcional; la columna «Fuente» de la sección~\ref{sec:requisitos} indica la entrevista y, cuando aplica, el acuerdo de alcance. Cuando la necesidad no salió de una entrevista sino del alcance propuesto en la entrega~1, el requisito queda identificado como pendiente de validar con \texttt{AD-01} para que no se confunda con un hallazgo de campo.

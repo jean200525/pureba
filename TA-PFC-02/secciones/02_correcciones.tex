@@ -1,0 +1,41 @@
+\section{Correcciones aplicadas a la entrega 1}
+\label{sec:correcciones}
+
+Revisamos la entrega~1 contra sus propias evidencias y contra el historial del repositorio. No todas las correcciones vienen de la retroalimentación del docente: varias salieron de nuestra revisión de los archivos, y las separamos para no atribuir al docente observaciones que fueron nuestras. La tabla~\ref{tab:correcciones} conserva el registro con el commit que respalda cada cambio en el repositorio de la entrega~1. Ese repositorio no se modifica en esta entrega.
+
+{\footnotesize
+\begin{longtable}{|p{1.1cm}|p{4.2cm}|p{5.2cm}|p{2.5cm}|p{1.9cm}|}
+\hline
+\thdr{ID} & \thdr{Hallazgo} & \thdr{Corrección aplicada} & \thdr{Respaldo} & \thdr{Estado}\\
+\hline
+\endfirsthead
+\hline
+\thdr{ID} & \thdr{Hallazgo} & \thdr{Corrección aplicada} & \thdr{Respaldo} & \thdr{Estado}\\
+\hline
+\endhead
+C-01 & El nombre del cliente aparecía como «Anaranjoa-UX», que era una cuenta de GitHub y no el restaurante. & Se fijó \textbf{El Balcón Restaurant} en portada, pie de página, ficha y README. & \texttt{INTEGRIDAD.md} \S1; commit \texttt{ed92857} & Cerrada\\
+\hline
+C-02 & La transcripción \texttt{ENTR-03} es del 20/11 a las 22:48 y la grabación de esa sesión empieza el 21/11 a las 14:46. Un archivo no puede transcribir una sesión futura. & Se descartó \texttt{ENTR-03} como evidencia. Sus datos (45 pedidos, 85 en día alto, conteo de insumos, domicilio y seis proveedores) salieron del informe y de la trazabilidad. & \texttt{INTEGRIDAD.md} \S3 y \S4; commits \texttt{88f6e40} y \texttt{1434f23} & Cerrada\\
+\hline
+C-03 & El cierre de caja se reportaba como «unas 12 h» sin respaldo en la transcripción. & Se reemplazó por «aproximadamente una hora o más», que es lo que declara \texttt{ENTR-04}. & \texttt{INTEGRIDAD.md} \S5.1; commit \texttt{f8190f6} & Cerrada\\
+\hline
+C-04 & Las fechas de las sesiones no coincidían con los archivos: \texttt{ENTR-01} figuraba el 18/11 pero su video empieza el 17/11 a las 23:11 (hora local). & Se documentó la fecha real de cada sesión y la diferencia entre la etiqueta del archivo y la cabecera del video. & \texttt{INTEGRIDAD.md} \S2 y \S5; commit \texttt{ed92857} & Cerrada\\
+\hline
+C-05 & Los archivos de consentimiento conservan etiquetas iniciales («Administradora», «Cocinera») que no coinciden con el rol declarado en la transcripción. & Se aclaró que la etiqueta del archivo no cambia el rol declarado: \texttt{ENTR-01} es atención al cliente y apoyo en cocina; \texttt{ENTR-02} es ayuda de cocina. & \texttt{MANIFIESTO.md}; commit \texttt{9e1c533} & Cerrada\\
+\hline
+C-06 & El registro de primer contacto se diligenció el 21/11 con información del 18/11, y el informe no lo advertía. & Se añadió la nota de transparencia y se dejaron sin marcar los puntos que no quedaron constancia de haber explicado. & \path{REGISTRO_CONTACTO.md}; commit \texttt{1434f23} & Cerrada\\
+\hline
+C-07 & Había afirmaciones sobre la validez de los PDF que no estaban contrastadas con los videos. & Se comparó la fecha interna de cada PDF con el fin de la grabación y se documentó el resultado. En \texttt{ENTR-04} la comparación no es posible y quedó como limitación. & \texttt{INTEGRIDAD.md} \S5; commit \texttt{2c9df78} & Cerrada\\
+\hline
+C-08 & El PDF presentaba desbordes y márgenes ajustados en tablas anchas. & Se ampliaron márgenes, se ajustaron las tablas y se regeneró el PDF. & commit \texttt{1904549} & Cerrada\\
+\hline
+C-09 & El plan de elicitación y los instrumentos estaban en el repositorio pero no integrados al cuerpo del documento. & Se integraron el plan, los instrumentos y el contexto de campo en las secciones 6 a 8. & commit \texttt{4b3cb19} & Cerrada\\
+\hline
+\caption{Registro de correcciones de la entrega 1 que se arrastran a esta entrega.}
+\label{tab:correcciones}
+\end{longtable}
+}
+
+\subsection{Qué queda abierto de la entrega 1}
+Dos asuntos no se pueden cerrar con lo que tenemos. El primero es \texttt{ENTR-03}: su repetición exige consentimiento firmado antes de grabar, audio y video, y una transcripción hecha de esa grabación; hasta que eso ocurra, sus datos no entran al proyecto. El segundo es la validación con \texttt{AD-01}: los objetivos de negocio y las metas cuantitativas de la entrega~1 siguen siendo propuestas del equipo y no acuerdos de la organización. Ambas cosas afectan la completitud de esta entrega y se retoman en la sección~\ref{sec:analisis}.
+

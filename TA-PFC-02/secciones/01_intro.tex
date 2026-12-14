@@ -1,0 +1,24 @@
+\section{Propósito y alcance de esta entrega}
+\label{sec:intro}
+
+Esta entrega convierte el plan de elicitación de la entrega~1 en requisitos analizados, priorizados y modelados con casos de uso para el Sistema de Gestión para Restaurante con Módulo de Inteligencia Artificial (SGR-IA) de El Balcón Restaurant. El trabajo se apoya en las entrevistas de campo que el equipo ya ejecutó con el instrumento \texttt{INS-ENT-01} y en los documentos de la organización que se custodian desde noviembre de 2026. La norma ISO/IEC/IEEE 29148:2018 sirve de marco para la formulación y verificación de los requisitos \cite{iso29148}; la clasificación de prioridades sigue MoSCoW y el modelado funcional usa notación UML \cite{pohl2025}.
+
+\subsection{Qué se hizo y con qué insumos}
+\begin{itemize}[leftmargin=18pt,itemsep=2pt]
+    \item Corregimos la entrega~1 y dejamos el registro de esas correcciones en la sección~\ref{sec:correcciones}. El registro se apoya en \texttt{INTEGRIDAD.md} y en el historial de commits del repositorio de la entrega~1, no en una lista reconstruida de memoria.
+    \item Documentamos la ejecución real del plan: qué sesiones se aplicaron, con qué instrumento, qué evidencia las respalda y qué quedó pendiente (sección~\ref{sec:ejecucion}).
+    \item Formulamos 22 requisitos funcionales candidatos, cada uno con identificador, descripción verificable y fuente (sección~\ref{sec:requisitos}).
+    \item Analizamos cuatro conflictos con su resolución, las dependencias entre requisitos y el estado de completitud (sección~\ref{sec:analisis}).
+    \item Priorizamos los 22 requisitos con MoSCoW, justificando cada categoría por valor de negocio y riesgo (sección~\ref{sec:moscow}).
+    \item Elaboramos el diagrama general de casos de uso y cinco casos de uso detallados con flujo principal, flujos alternativos, precondiciones y postcondiciones (sección~\ref{sec:casos_uso}).
+    \item Cerramos con la matriz de trazabilidad requisito--evidencia--caso de uso (sección~\ref{sec:trazabilidad}).
+\end{itemize}
+
+\subsection{Límites que declaramos}
+La evidencia de campo disponible son las entrevistas \texttt{ENTR-01}, \texttt{ENTR-02} y \texttt{ENTR-04}, con sus transcripciones, videos, audios y consentimientos. \texttt{ENTR-03} sigue descartada por el problema de fechas documentado en \texttt{INTEGRIDAD.md} y no se usa como fuente. No ejecutamos las sesiones S1 a S5 del cronograma de la entrega~1 ni la repetición de \texttt{ENTR-03}; por eso hay roles cuyos requisitos se derivan del alcance acordado y quedan marcados como pendientes de validación con la organización. Preferimos dejarlo explícito antes que presentar como hecho una sesión que no ocurrió.
+
+\subsection{Trato de la información}
+Trabajamos con códigos de rol y no publicamos nombres, cédulas, teléfonos, firmas, audios ni transcripciones. Los originales permanecen en la carpeta institucional privada y en el repositorio solo queda el manifiesto con nombres de archivo, fechas, duraciones y huellas SHA-256. Esa regla viene de la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021} y del Código de Ética de la ACM \cite{acm2018}, y se mantiene igual que en la entrega~1.
+
+\subsection{Organización del documento}
+La sección~\ref{sec:correcciones} cierra la entrega~1; la sección~\ref{sec:ejecucion} presenta la elicitación ejecutada; las secciones~\ref{sec:requisitos} a~\ref{sec:casos_uso} desarrollan requisitos, análisis, priorización y modelado; la sección~\ref{sec:trazabilidad} deja la trazabilidad completa. Los identificadores \texttt{RF-xx}, \texttt{CU-xx} y \texttt{Cx} se usan sin cambios en todo el documento y en la carpeta \texttt{evidencias/}.
