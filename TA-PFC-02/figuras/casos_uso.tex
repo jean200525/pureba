@@ -83,6 +83,10 @@
 \draw[link] (14.24,3.8) -- (uc07.east);
 \draw[link] (14.24,3.8) -- (uc08.east);
 
+\draw[link] (1.76,10.6) -- (uc15.west);
+\draw[link] (14.24,3.8) -- (uc05.east);
+\draw[link] (uc15.east) -- (12.45,0.5) -- (14.24,3.8);
+
 % Relaciones include
 \draw[inc] (uc01.south) -- node[right,font=\scriptsize] {\guillemotleft include\guillemotright} (uc02.north);
 \draw[inc] (uc05.east) to[bend right=45] node[right,font=\scriptsize,pos=0.5] {\guillemotleft include\guillemotright} (uc02.east);

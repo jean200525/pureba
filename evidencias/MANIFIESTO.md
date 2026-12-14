@@ -16,8 +16,8 @@ carta de aceptación y con el registro del primer contacto. Los hashes que sigue
 son los mismos que constan en el manifiesto de la entrega 1 y se mantienen sin
 cambios. `ENTR-03` se conserva como antecedente, pero no se usa como fuente.
 
-No se publican los archivos. Tampoco se publican fotografías del local: dos
-participantes no autorizaron fotografías y la entrega 1 dejó constancia de eso.
+No se publican los archivos. No contamos con fotografías
+del local; la entrega 1 registra una negativa a fotografías para `ENTR-03`.
 
 ## Documentos de la organización y primer contacto
 

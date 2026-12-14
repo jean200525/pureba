@@ -19,7 +19,7 @@ RF-02 & \texttt{ENTR-01} (EV-03, EV-10) & CU-01, CU-05 & Must & Una fuente; cont
 \hline
 RF-03 & \texttt{ENTR-01} (EV-03); \texttt{ENTR-02} (EV-04) & CU-01 & Must & Dos fuentes.\\
 \hline
-RF-04 & \texttt{ENTR-04} (EV-06, EV-13) & CU-01, CU-04 & Must & Una fuente; el cambio verbal aparece también en la guía aplicada.\\
+RF-04 & \texttt{ENTR-04} (EV-06, EV-13) & CU-01, CU-04 & Must & Una fuente.\\
 \hline
 RF-05 & \texttt{ENTR-01} (EV-03, EV-18) & CU-05 & Should & Una fuente; falta DEL-01.\\
 \hline
@@ -51,17 +51,19 @@ RF-18 & Alcance de la entrega 1 & CU-06 & Won't & Sin validar con AD-01.\\
 \hline
 RF-19 & Alcance de la entrega 1; EV-01 & Todos & Must & Sin validar con AD-01.\\
 \hline
-RF-20 & \texttt{ENTR-04} (EV-06); alcance de la entrega 1 & CU-01, CU-04, CU-07, CU-08, CU-14 & Must & Una fuente más el alcance; cubre cambios de pedido y cobros.\\
+RF-20 & \texttt{ENTR-04} (EV-06); alcance de la entrega 1 & CU-01, CU-04, CU-05, CU-07, CU-08 & Must & Una fuente más el alcance; cubre cambios de pedido y cobros.\\
 \hline
 RF-21 & Alcance de la entrega 1 & — & Could & Sin validar con AD-01.\\
 \hline
 RF-22 & Riesgo R5 y restricción tecnológica de la entrega 1 & CU-01, CU-05 & Should & Derivado de un riesgo, no de una entrevista.\\
 \hline
-RF-23 & \texttt{ENTR-01} (EV-03); \texttt{ENTR-02} (EV-04); \texttt{ENTR-04} (EV-06) & CU-01 & Must & Dos fuentes describen el aviso; el estado cobrado consta en \texttt{ENTR-04}.\\
+RF-23 & \texttt{ENTR-01} (EV-03); \texttt{ENTR-02} (EV-04); \texttt{ENTR-04} (EV-06) & CU-01 & Must & Tres fuentes sobre el seguimiento; los cinco estados faltan de validar.\\
 \hline
 RF-24 & \texttt{ENTR-01} (EV-03, EV-10); \texttt{ENTR-04} (EV-06, EV-13) & CU-04 & Must & Dos fuentes; comanda en papel y cambios sin registro.\\
 \hline
-RF-25 & \texttt{ENTR-01} (EV-03); \texttt{ENTR-04} (EV-06); alcance de la entrega 1 & CU-14 & Should & Dos fuentes más el alcance; la parte de IA sigue sin validar con \texttt{AD-01}.\\
+RF-25 & \texttt{ENTR-01} (EV-03); \texttt{ENTR-04} (EV-06) & CU-14 & Should & Dos fuentes.\\
+\hline
+RF-26 & Alcance de la entrega 1 & CU-14 & Could & Sin validar con AD-01.\\
 \hline
 \caption{Trazabilidad requisito--evidencia--caso de uso--prioridad.}
 \label{tab:trazabilidad}
@@ -70,8 +72,8 @@ RF-25 & \texttt{ENTR-01} (EV-03); \texttt{ENTR-04} (EV-06); alcance de la entreg
 
 \subsection{Cobertura de la trazabilidad}
 \begin{itemize}[leftmargin=18pt,itemsep=2pt]
-    \item 20 de los 25 requisitos tienen fuente directa en \texttt{ENTR-01}, \texttt{ENTR-02} o \texttt{ENTR-04}. Los otros cinco salen del alcance o de los riesgos de la entrega~1 y están marcados como pendientes de validación.
-    \item Los seis casos de uso detallados cubren 21 de los 25 requisitos. Los cuatro restantes (RF-07, RF-08, RF-18, RF-21) tienen caso de uso nombrado en el diagrama o quedan fuera de la primera iteración.
+    \item 20 de los 26 requisitos tienen fuente directa en \texttt{ENTR-01}, \texttt{ENTR-02} o \texttt{ENTR-04}. Los otros seis salen del alcance o de los riesgos de la entrega~1 y están marcados como pendientes de validación.
+    \item Los seis casos de uso detallados cubren 22 de los 26 requisitos. Los cuatro restantes (RF-07, RF-08, RF-18, RF-21) tienen caso de uso nombrado en el diagrama o quedan fuera de la primera iteración.
     \item Cada evidencia usada del manifiesto tiene al menos un requisito asociado, y cada requisito con fuente de campo tiene al menos una evidencia. Las piezas de \texttt{ENTR-03} quedan fuera a propósito y así constan en el manifiesto. No hay filas huérfanas entre lo que se usa.
 \end{itemize}
 

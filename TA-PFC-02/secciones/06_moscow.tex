@@ -1,7 +1,7 @@
 \section{Priorización MoSCoW}
 \label{sec:moscow}
 
-Priorizamos los 25 requisitos con MoSCoW. La categoría no mide dificultad técnica: mide cuánto duele que falte en la primera versión operativa. Añadimos dos columnas, valor y riesgo, porque una categoría sin motivo no se puede discutir: el valor dice cuánto aporta a la operación y el riesgo, qué se pierde si se posterga. La escala es alta, media o baja. La tabla~\ref{tab:moscow} recoge la decisión, y después explico los criterios que usamos para no caer en «todo es Must».
+Priorizamos los 26 requisitos con MoSCoW. La categoría no mide dificultad técnica: mide cuánto duele que falte en la primera versión operativa. Añadimos dos columnas, valor y riesgo, porque una categoría sin motivo no se puede discutir: el valor dice cuánto aporta a la operación y el riesgo, qué se pierde si se posterga. La escala es alta, media o baja. La tabla~\ref{tab:moscow} recoge la decisión, y después explico los criterios que usamos para no caer en «todo es Must».
 
 {\footnotesize
 \begin{longtable}{|p{1.0cm}|p{1.65cm}|p{1.1cm}|p{1.1cm}|p{10.0cm}|}
@@ -29,19 +29,19 @@ RF-12 & \cellcolor{moscowmust}\textbf{Must} & Alto & Medio & Sin movimientos de 
 \hline
 RF-19 & \cellcolor{moscowmust}\textbf{Must} & Alto & Alto & El dinero y los datos personales exigen saber quién hizo qué. Sin roles, la bitácora no sirve y la LOPDP queda sin control.\\
 \hline
-RF-20 & \cellcolor{moscowmust}\textbf{Must} & Alto & Alto & Audita cambios de pedido y cobros, que es la condición para resolver C-2 y para reclamar diferencias. Depende de RF-04, RF-09 y RF-19, todos Must.\\
+RF-20 & \cellcolor{moscowmust}\textbf{Must} & Alto & Alto & Audita cambios de pedido y cobros, que es la condición para reclamar diferencias en pedidos y cobros. Depende de RF-04, RF-09 y RF-19, todos Must.\\
 \hline
 RF-23 & \cellcolor{moscowmust}\textbf{Must} & Alto & Medio & RF-01 solo registra; sin estados no se sabe si el pedido está en preparación, listo o servido. \texttt{ENTR-01} y \texttt{ENTR-02} describen ese seguimiento.\\
 \hline
 RF-24 & \cellcolor{moscowmust}\textbf{Must} & Alto & Alto & Sin actualizar la comanda, cocina prepara la versión vieja después de un cambio. Es el error que reporta \texttt{ENTR-04} y afecta la preparación y el cobro.\\
 \hline
-RF-05 & \cellcolor{moscowshould}\textbf{Should} & Alto & Medio & El domicilio es parte de la operación y hoy se pierde en hojas (\texttt{ENTR-01}). Se posterga porque depende de una sola fuente y de datos personales.\\
+RF-05 & \cellcolor{moscowshould}\textbf{Should} & Alto & Medio & El domicilio es parte de la operación y hoy se anota en una hoja (\texttt{ENTR-01}). Se posterga porque depende de una sola fuente y de datos personales.\\
 \hline
 RF-06 & \cellcolor{moscowshould}\textbf{Should} & Medio & Bajo & Resuelve la pregunta «¿ya salió?» sin llamar. Puede convivir un turno con el aviso por WhatsApp.\\
 \hline
 RF-08 & \cellcolor{moscowshould}\textbf{Should} & Alto & Medio & Las alergias y celebraciones mal registradas tienen costo alto (\texttt{ENTR-04}). Se cubre en parte con las observaciones del pedido.\\
 \hline
-RF-11 & \cellcolor{moscowshould}\textbf{Should} & Medio & Bajo & El resumen semanal es un pedido de \texttt{ENTR-04}, pero al inicio se puede armar a partir del cierre diario.\\
+RF-11 & \cellcolor{moscowshould}\textbf{Should} & Medio & Bajo & El resumen semanal al dueño es una práctica que describe \texttt{ENTR-04}, pero al inicio se puede armar a partir del cierre diario.\\
 \hline
 RF-13 & \cellcolor{moscowshould}\textbf{Should} & Alto & Bajo & Evita los días sin servicio que reporta \texttt{ENTR-01}. Se posterga si el conteo manual ya cubre los insumos críticos.\\
 \hline
@@ -53,13 +53,15 @@ RF-16 & \cellcolor{moscowshould}\textbf{Should} & Medio & Medio & Estandarizar r
 \hline
 RF-22 & \cellcolor{moscowshould}\textbf{Should} & Alto & Alto & La conectividad del local es un riesgo declarado (R5). Sin modo local, una caída detiene el servicio.\\
 \hline
-RF-25 & \cellcolor{moscowshould}\textbf{Should} & Medio & Medio & Audita ajustes de inventario y decisiones sobre sugerencias. La parte de IA espera RF-17; la de inventario se prueba con RF-12.\\
+RF-25 & \cellcolor{moscowshould}\textbf{Should} & Medio & Medio & Audita los ajustes de inventario. Se puede probar en cuanto existan RF-12 y RF-19.\\
 \hline
-RF-07 & \cellcolor{moscowcould}\textbf{Could} & Medio & Bajo & Las reservas se anotan por mesa y generan cruces, pero \texttt{ENTR-02} no dio cifras de volumen. Se implementa si sobra tiempo.\\
+RF-07 & \cellcolor{moscowcould}\textbf{Could} & Medio & Bajo & Las reservas se anotan por mesa (\texttt{ENTR-02}), sin cifras de volumen. Se implementa si sobra tiempo.\\
 \hline
 RF-17 & \cellcolor{moscowcould}\textbf{Could} & Alto & Medio & Es el valor diferencial del módulo de IA, pero depende de inventario, recetas y precios confiables. Hacerlo antes sería decorar datos malos.\\
 \hline
 RF-21 & \cellcolor{moscowcould}\textbf{Could} & Medio & Bajo & El respaldo se puede cubrir al inicio con una copia manual. Automatizarlo es deseable, no crítico para el primer turno.\\
+\hline
+RF-26 & \cellcolor{moscowcould}\textbf{Could} & Medio & Medio & Audita las decisiones sobre sugerencias; solo tiene sentido cuando exista RF-17.\\
 \hline
 RF-18 & \cellcolor{moscowwont}\textbf{Won't} & Bajo & Alto & No entra en esta iteración: depende del recetario y de validar con \texttt{AD-01} si la venta cruzada le interesa. Sin esa validación, distraer al mesero cuesta más que el beneficio.\\
 \hline
@@ -69,12 +71,12 @@ RF-18 & \cellcolor{moscowwont}\textbf{Won't} & Bajo & Alto & No entra en esta it
 }
 
 \subsection{Cómo quedó repartido}
-El resultado es 11 \textbf{Must}, 10 \textbf{Should}, 3 \textbf{Could} y 1 \textbf{Won't}. Dejamos el Must acotado a propósito: once requisitos todavía se pueden construir y probar en un primer corte, pero un Must que no se termina arrastra al equipo a prometer lo que no alcanza. Los once Must forman el mínimo operativo: registrar el pedido (RF-01), llevarlo a cocina (RF-02), avisar cuando está listo (RF-03), registrar los cambios (RF-04), actualizar la comanda y el estado (RF-23, RF-24), cobrar (RF-09), cerrar caja (RF-10), mover inventario (RF-12), controlar quién entra (RF-19) y auditar cambios y cobros (RF-20).
+El resultado es 11 \textbf{Must}, 10 \textbf{Should}, 4 \textbf{Could} y 1 \textbf{Won't}. Dejamos el Must acotado a propósito: once requisitos todavía se pueden construir y probar en un primer corte, pero un Must que no se termina arrastra al equipo a prometer lo que no alcanza. Los once Must forman el mínimo operativo: registrar el pedido (RF-01), llevarlo a cocina (RF-02), avisar cuando está listo (RF-03), registrar los cambios (RF-04), actualizar la comanda y el estado (RF-23, RF-24), cobrar (RF-09), cerrar caja (RF-10), mover inventario (RF-12), controlar quién entra (RF-19) y auditar cambios y cobros (RF-20).
 
-Los Should son mejoras que el local puede absorber con su práctica actual durante unas semanas: el domicilio sigue por WhatsApp, el resumen semanal se arma a mano y el inventario se cuenta en cuaderno. Postergarlos no rompe el servicio, aunque mantiene el trabajo manual que queremos reducir. RF-25 quedó en Should, no en Must, porque la auditoría de inventario se puede empezar con RF-12 y la de decisiones de IA no tiene sentido hasta que exista RF-17.
+Los Should son mejoras que el local puede absorber con su práctica actual durante unas semanas: el domicilio sigue por WhatsApp, el resumen semanal se arma a mano y el inventario se cuenta en cuaderno. Postergarlos no rompe el servicio, aunque mantiene el trabajo manual que queremos reducir. RF-25 quedó en Should, no en Must, porque la auditoría de inventario puede empezar después de RF-12.
 
 \subsection{Por qué la IA no quedó en Must}
-El módulo de IA es la parte más llamativa del proyecto y la más fácil de vender mal. Si las existencias están mal capturadas, una sugerencia de reposición parece inteligente y es peligrosa. Por eso RF-17 quedó en Could y RF-18 en Won't: primero necesitamos datos confiables de inventario y ventas, y una validación con \texttt{AD-01} sobre qué decisiones acepta delegar. RF-25, que audita las decisiones sobre las sugerencias, quedó en Should porque acompaña ese proceso pero no lo habilita. Esta es una decisión de riesgo, no de gusto: preferimos que la IA llegue tarde y con datos buenos a que llegue temprano y nadie confíe en ella.
+El módulo de IA es la parte más llamativa del proyecto y la más fácil de vender mal. Si las existencias están mal capturadas, una sugerencia de reposición parece inteligente y es peligrosa. Por eso RF-17 quedó en Could y RF-18 en Won't: primero necesitamos datos confiables de inventario y ventas, y una validación con \texttt{AD-01} sobre qué decisiones acepta delegar. RF-26, que audita las decisiones sobre las sugerencias, quedó en Could, igual que RF-17. Esta es una decisión de riesgo, no de gusto: preferimos que la IA llegue tarde y con datos buenos a que llegue temprano y nadie confíe en ella.
 
 \subsection{Relación con las dependencias}
-El orden de MoSCoW respeta la figura~\ref{fig:dependencias}. Ningún Must depende de un Could ni de un Won't: RF-20 depende de RF-04, RF-09 y RF-19; RF-23 depende de RF-01; RF-24, de RF-04. Los Should que dependen de Must (RF-06 de RF-05, RF-14 de RF-12) se pueden construir en cuanto el Must esté probado. RF-25 es la excepción controlada: su parte de inventario depende de RF-12 y RF-19, y su parte de IA depende de RF-17, que es Could; por eso se prueba en dos tramos y no se promete completa en el primer corte. RF-22 depende de RF-01, así que entra junto con el registro de pedidos, no antes.
+El orden de MoSCoW respeta la figura~\ref{fig:dependencias}. Ningún Must depende de un Could ni de un Won't: RF-20 depende de RF-04, RF-09 y RF-19; RF-23 depende de RF-01; RF-24, de RF-04. Los Should que dependen de otro Should o de un Must (RF-06 de RF-05; RF-13 y RF-14 de RF-12) se pueden construir en cuanto el requisito del que dependen esté probado. RF-25 depende de RF-12 y RF-19, ambos Must. RF-26 depende de RF-17 (Could) y de RF-19 (Must), y queda en Could porque sin la sugerencia no hay decisión que auditar. RF-22 depende de RF-01, así que entra junto con el registro de pedidos, no antes.

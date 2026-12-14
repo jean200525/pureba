@@ -20,11 +20,11 @@ La tabla~\ref{tab:actores} relaciona cada actor con los casos de uso en los que 
 \hline
 \thdr{Actor} & \thdr{Rol} & \thdr{Casos de uso}\\
 \hline
-MES-01 & Mesero o personal de atención & CU-01, CU-03, CU-04, CU-05, CU-06, CU-09\\
+MES-01 & Mesero o personal de atención & CU-01, CU-03, CU-04, CU-05, CU-06, CU-09, CU-15\\
 \hline
 COC-01 & Cocina & CU-02, CU-03, CU-04\\
 \hline
-CAJ-01 & Cajero & CU-07, CU-08\\
+CAJ-01 & Cajero & CU-05, CU-07, CU-08, CU-15\\
 \hline
 AD-01 & Administrador o propietario & CU-08, CU-10, CU-13\\
 \hline
@@ -147,7 +147,7 @@ Evidencia & \texttt{ENTR-04} (cambios de pedido que no se registran), \texttt{EN
 \hline
 \multicolumn{2}{|l|}{\cellcolor{uteqgreen}\textcolor{white}{\textbf{CU-05 --- Registrar y despachar un pedido a domicilio}}}\\
 \hline
-Actores & MES-01 (principal); DEL-01 (repartidor).\\
+Actores & MES-01 (principal); DEL-01 (repartidor); CAJ-01 (registra el cobro).\\
 \hline
 Objetivo & Registrar el pedido que llega por llamada o WhatsApp, prepararlo y entregarlo con un estado conocido por todos.\\
 \hline
@@ -313,7 +313,7 @@ Flujo principal &
     \item Si la acepta, el sistema prepara la solicitud de compra con el proveedor y el último precio registrado (RF-15).
     \item Al recibir el pedido, el encargado registra la entrada y el sistema actualiza la existencia (RF-12).
     \item El encargado concilia contra el conteo físico y el sistema guarda la diferencia (RF-14).
-    \item El sistema registra en la bitácora quién decidió, qué sugerencia recibió y qué hizo (RF-20, RF-25).
+    \item El sistema registra en la bitácora quién decidió, qué sugerencia recibió y qué hizo (RF-26); el ajuste que surja de la conciliación se registra aparte (RF-25).
 \end{enumerate}\\
 \hline
 Flujos alternativos &
@@ -329,7 +329,7 @@ Excepciones &
     \item[E2] Se intenta registrar una entrada sin compra asociada: el sistema pide el motivo y lo guarda como ajuste.
 \end{description}\\
 \hline
-Requisitos & RF-12, RF-13, RF-14, RF-15, RF-16, RF-17, RF-20, RF-25.\\
+Requisitos & RF-12, RF-13, RF-14, RF-15, RF-16, RF-17, RF-25, RF-26.\\
 \hline
 Evidencia & \texttt{ENTR-01} y \texttt{ENTR-02} (control de inventario y reposición), más el alcance del módulo de IA de la entrega~1.\\
 \hline
@@ -339,4 +339,4 @@ Evidencia & \texttt{ENTR-01} y \texttt{ENTR-02} (control de inventario y reposic
 \end{table}
 
 \subsection{Cobertura de los casos de uso}
-Los seis casos detallados cubren el núcleo Must del MoSCoW ---pedido y comanda (CU-01), modificación del pedido enviado (CU-04), cobro (CU-07) y cierre (CU-08)--- y dos flujos que hoy generan más preguntas en el local: el domicilio (CU-05) y la reposición con decisión humana (CU-14). En CU-15, DEL-01 es el actor principal; MES-01 y CAJ-01 lo consultan como actores secundarios. La figura~\ref{fig:casos_uso} usa las mismas asociaciones de la tabla~\ref{tab:actores}: cocina aparece en CU-02 y el repartidor en CU-05. Los casos restantes (CU-06, CU-09, CU-10, CU-11, CU-12, CU-13, CU-15) quedan especificados a nivel de nombre y requisitos; se detallarán cuando se validen con los roles que faltan.
+Los seis casos detallados cubren el núcleo Must del MoSCoW ---pedido y comanda (CU-01), modificación del pedido enviado (CU-04), cobro (CU-07) y cierre (CU-08)--- y dos flujos que hoy generan más preguntas en el local: el domicilio (CU-05) y la reposición con decisión humana (CU-14). En CU-15, DEL-01 es el actor principal; MES-01 y CAJ-01 lo consultan como actores secundarios. La figura~\ref{fig:casos_uso} usa las mismas asociaciones de la tabla~\ref{tab:actores}: cocina aparece en CU-02, el repartidor en CU-05, y el mesero y el cajero en CU-15. Los casos restantes (CU-06, CU-09, CU-10, CU-11, CU-12, CU-13, CU-15) quedan especificados a nivel de nombre y requisitos; se detallarán cuando se validen con los roles que faltan.

@@ -1,7 +1,7 @@
 \section{Requisitos funcionales candidatos}
 \label{sec:requisitos}
 
-Formulamos 25 requisitos funcionales. Cada uno tiene un solo comportamiento verificable, un identificador estable y una fuente identificable. Aplicamos los criterios de ISO/IEC/IEEE 29148:2018 para redactarlos: necesario, sin ambigüedad, verificable y singular \cite{iso29148}. La columna «Criterio de verificación» dice cómo se comprueba el requisito en una prueba, no cómo se implementa; la columna «Fuente» remite a la entrevista o al acuerdo de alcance del que sale.
+Formulamos 26 requisitos funcionales. Cada uno tiene un solo comportamiento verificable, un identificador estable y una fuente identificable. Aplicamos los criterios de ISO/IEC/IEEE 29148:2018 para redactarlos: necesario, sin ambigüedad, verificable y singular \cite{iso29148}. La columna «Criterio de verificación» dice cómo se comprueba el requisito en una prueba, no cómo se implementa; la columna «Fuente» remite a la entrevista o al acuerdo de alcance del que sale.
 
 {\footnotesize
 \begin{longtable}{|p{1.1cm}|p{6.7cm}|p{4.2cm}|p{3.1cm}|}
@@ -61,7 +61,9 @@ RF-23 & El sistema debe permitir actualizar el estado de un pedido de sala entre
 \hline
 RF-24 & El sistema debe actualizar la comanda de cocina cuando se modifica un pedido ya enviado, conservando la versión anterior. & Tras modificar un pedido enviado, cocina ve la versión nueva y el historial conserva la anterior con motivo, usuario y hora. & \texttt{ENTR-01}: comanda en papel; \texttt{ENTR-04}: cambios sin registro\\
 \hline
-RF-25 & El sistema debe registrar en la bitácora cada ajuste de inventario y cada aceptación o rechazo de sugerencia de IA, con usuario, fecha y hora. & Un ajuste de inventario y una decisión sobre una sugerencia generan un asiento cada uno; un usuario sin permiso no puede borrarlos. & \texttt{ENTR-01}: inventario; \texttt{ENTR-04}: cambios sin registro; alcance de la entrega 1: supervisión humana\\
+RF-25 & El sistema debe registrar en la bitácora cada ajuste de inventario, con usuario, fecha y hora. & Un ajuste de inventario genera un asiento con usuario y hora; un usuario sin permiso no puede borrarlo. & \texttt{ENTR-01}: inventario; \texttt{ENTR-04}: cambios sin registro\\
+\hline
+RF-26 & El sistema debe registrar en la bitácora cada decisión sobre una sugerencia de reposición (aceptar, ajustar o rechazar), con usuario, fecha y hora. & Una decisión sobre una sugerencia genera un asiento con la sugerencia, la decisión, el usuario y la hora. & Alcance de la entrega 1: supervisión humana, pendiente de validar con \texttt{AD-01}\\
 \hline
 \caption{Requisitos funcionales candidatos, criterio de verificación y fuente.}
 \label{tab:requisitos}
@@ -71,6 +73,6 @@ RF-25 & El sistema debe registrar en la bitácora cada ajuste de inventario y ca
 \subsection{Observaciones sobre la formulación}
 Los requisitos que salen de una entrevista usan el verbo «debe» y describen comportamiento observable, no pantallas ni tecnología. Los que provienen del alcance de la entrega~1 quedan marcados como pendientes de validación porque ningún participante los pidió con esas palabras: son decisiones de proyecto que todavía no confirmó \texttt{AD-01}. Esa distinción importa para la nota de completitud de la sección~\ref{sec:analisis}: un requisito bien redactado no es lo mismo que un requisito acordado.
 
-Los requisitos RF-23, RF-24 y RF-25 separan funciones que antes venían mezcladas en RF-01, RF-04 y RF-20: registrar el pedido no es lo mismo que cambiar su estado, modificar ítems no es lo mismo que actualizar la comanda, y auditar cobros no es lo mismo que auditar inventario y decisiones de IA. Cada uno tiene su propia prueba.
+Los requisitos RF-23 a RF-26 separan funciones que antes venían mezcladas en RF-01, RF-04 y RF-20: registrar el pedido no es lo mismo que cambiar su estado, modificar ítems no es lo mismo que actualizar la comanda, y auditar cobros, ajustes de inventario y decisiones sobre sugerencias son funciones distintas. Cada uno tiene su propia prueba.
 
 También evitamos metas numéricas que la organización no ha aceptado. Los objetivos de negocio de la entrega~1 (reducción del 30\,\% del tiempo de registro, tasa de error de 2\,\%) siguen siendo propuestas y no se usan como criterio de aceptación de estos requisitos. Lo que sí es verificable es el comportamiento: que el pedido llegue completo a cocina, que el cierre cuadre, que la alerta se dispare en el mínimo.

@@ -1,66 +1,39 @@
 \begin{tikzpicture}[
     every node/.style={font=\scriptsize},
     req/.style={draw=black!65,rounded corners=1pt,fill=white,minimum width=1.05cm,minimum height=0.45cm,inner sep=1.5pt},
+    ext/.style={req,fill=black!10,dashed},
     arr/.style={-Stealth,draw=black!65,line width=0.4pt}
 ]
-% ---------------- Ventas y pedidos ----------------
-\node[req] (r01) at (0.7,1.8) {RF-01};
-\node[req] (r02) at (0.7,0.6) {RF-02};
-\node[req] (r03) at (0.7,-0.6) {RF-03};
-\node[req] (r22) at (0.7,-1.8) {RF-22};
-\node[req] (r23) at (0.7,3.0) {RF-23};
-\node[req] (r05) at (2.3,1.8) {RF-05};
-\node[req] (r06) at (2.3,3.0) {RF-06};
-\node[req] (r04) at (2.3,0.6) {RF-04};
-\node[req] (r24) at (4.0,0.6) {RF-24};
-\node[req] (r09) at (4.0,1.8) {RF-09};
-\node[req] (r10) at (5.6,1.8) {RF-10};
-\node[req] (r11) at (5.6,0.6) {RF-11};
-
-\draw[arr] (r01) -- (r23);
-\draw[arr] (r01) -- (r02);
-\draw[arr] (r02) -- (r03);
-\draw[arr] (r01) -- (r05);
-\draw[arr] (r05) -- (r06);
-\draw[arr] (r02) -- (r04);
+\node[font=\scriptsize\bfseries,anchor=west] at (0,0.7) {a) Ventas y pedidos};
+\node[req] (r01) at (6,0) {RF-01};
+\foreach \n/\x in {22/0.8,23/2.4,02/4.4,05/7.4,09/10}{\node[req] (r\n) at (\x,-1.1) {RF-\n};\draw[arr] (r01) -- (r\n.north);}
+\foreach \n/\x/\p in {03/3.4/02,04/5.2/02,06/7.4/05,10/9.2/09,11/10.8/09}{\node[req] (r\n) at (\x,-2.2) {RF-\n};\draw[arr] (r\p) -- (r\n.north);}
+\node[req] (r24) at (5.2,-3.3) {RF-24};
 \draw[arr] (r04) -- (r24);
-\draw[arr] (r01.south) .. controls (1.3,0.9) and (3.4,0.9) .. (r09.south);
-\draw[arr] (r09) -- (r10);
-\draw[arr] (r09) -- (r11);
-\draw[arr] (r01.west) -- (-0.2,1.8) -- (-0.2,-1.8) -- (r22.west);
 
-\node[font=\scriptsize\bfseries] at (2.7,-4.0) {Ventas y pedidos};
+\begin{scope}[yshift=-4.7cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0,0.7) {b) Inventario e IA};
+\node[req] (i12) at (1.8,0) {RF-12};
+\node[req] (i15) at (5.2,0) {RF-15};
+\node[req] (i16) at (7.4,0) {RF-16};
+\node[ext] (i01) at (10,0) {RF-01};
+\node[req] (i13) at (0.8,-1.1) {RF-13};
+\node[req] (i14) at (2.8,-1.1) {RF-14};
+\node[req] (i17) at (5.2,-2.2) {RF-17};
+\node[req] (i18) at (8.8,-2.2) {RF-18};
+\foreach \a/\b in {12/13,12/14,14/17,15/17,16/17,16/18,01/18}{\draw[arr] (i\a) -- (i\b);}
+\end{scope}
 
-% ---------------- Inventario e IA ----------------
-\node[req] (r12) at (8.9,1.8) {RF-12};
-\node[req] (r13) at (7.4,0.6) {RF-13};
-\node[req] (r14) at (8.9,0.6) {RF-14};
-\node[req] (r15) at (10.4,0.6) {RF-15};
-\node[req] (r16) at (10.4,-0.6) {RF-16};
-\node[req] (r17) at (8.9,-1.8) {RF-17};
-\node[req] (r18) at (10.4,-1.8) {RF-18};
-
-\draw[arr] (r12) -- (r13);
-\draw[arr] (r12) -- (r14);
-\draw[arr] (r14.west) -- (8.15,0.6) -- (8.15,-1.8) -- (r17.west);
-\draw[arr] (r15.west) -- (9.65,0.6) -- (9.65,-1.8) -- (r17.east);
-\draw[arr] (r16) -- (r17);
-\draw[arr] (r16) -- (r18);
-\draw[arr] (r01.west) -- (-1.0,1.8) -- (-1.0,-2.8) -- (10.4,-2.8) -- (r18.south);
-
-\node[font=\scriptsize\bfseries] at (8.9,-4.0) {Inventario e IA};
-
-% ---------------- Plataforma y control ----------------
-\node[req] (r20) at (13.3,1.8) {RF-20};
-\node[req] (r19) at (13.3,0.6) {RF-19};
-\node[req] (r25) at (13.3,-0.6) {RF-25};
-
-\draw[arr] (r19) -- (r20);
-\draw[arr] (r19) -- (r25);
-\draw[arr] (r12.east) -- (11.4,1.8) -- (11.4,-0.6) -- (r25.west);
-\draw[arr] (r17.south) -- (8.9,-2.6) -- (13.3,-2.6) -- (r25.south);
-\draw[arr] (r04.south) -- (2.3,-3.5) -- (13.95,-3.5) -- (13.95,1.8) -- (r20.east);
-\draw[arr] (r09.north) -- (4.0,4.3) -- (14.15,4.3) -- (14.15,1.8) -- (r20.east);
-
-\node[font=\scriptsize\bfseries] at (12.3,2.6) {Plataforma y control};
+\begin{scope}[yshift=-8.6cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (0,0.7) {c) Control y auditor\'ia};
+\node[ext] (c04) at (0.8,0) {RF-04};
+\node[ext] (c09) at (2.8,0) {RF-09};
+\node[ext] (c12) at (5.6,0) {RF-12};
+\node[ext] (c17) at (8.8,0) {RF-17};
+\node[req] (c20) at (1.8,-1.2) {RF-20};
+\node[req] (c25) at (5.6,-1.2) {RF-25};
+\node[req] (c26) at (8.8,-1.2) {RF-26};
+\node[req] (c19) at (5.6,-2.4) {RF-19};
+\foreach \a/\b in {04/20,09/20,12/25,17/26,19/20,19/25,19/26}{\draw[arr] (c\a) -- (c\b);}
+\end{scope}
 \end{tikzpicture}
